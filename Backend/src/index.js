@@ -11,7 +11,7 @@ const cors = require("cors");
 app.set("trust proxy", 1);
 
 const allowedOrigins = [
-  // "https://himalayanfootballclub.onrender.com",
+  "https://himalayan-1-i8a4.onrender.com",
   "http://localhost:5173",
   process.env.FRONTEND_URL?.replace(/\/$/, ""),
 ].filter(Boolean);
