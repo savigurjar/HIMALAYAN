@@ -24,6 +24,4 @@ dist-ssr
 *.sw?
 .env
 
-public
-package-lock.json
-assets
+
