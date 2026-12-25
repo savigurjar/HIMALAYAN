@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-club-red: #B92013;
+  --color-club-green: #027E36;
+  --font-head: "Oswald", "Arial Narrow", sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
