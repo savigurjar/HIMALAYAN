@@ -4,7 +4,7 @@ import { club, gallery, jerseys } from "../data/club";
 import { Heading, Photo, Section } from "../components/ui";
 import { CalendarButton, MatchList, MatchRow } from "../components/Matches";
 import { played, upcoming } from "../data/matches";
-import NewsGrid from "../components/NewsGrid";
+import InstaFeed from "../components/InstaFeed";
 
 const pill = "inline-block rounded-full border border-white px-6 py-2 font-bold hover:bg-white hover:text-club-red";
 
@@ -29,7 +29,7 @@ const Home = () => (
   <div className="bg-white text-gray-900">
     <h1 className="sr-only">{club.name}</h1>
     <Section>
-      <NewsGrid />
+      <InstaFeed limit={3} />
     </Section>
 
     <Section title="Latest results">

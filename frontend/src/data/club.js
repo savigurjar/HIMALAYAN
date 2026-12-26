@@ -8,7 +8,7 @@ export const club = {
   email: "[your email]",
   phone: "[your phone number]",
   address: "[your ground or office address]",
-  instagram: "", // full link, e.g. https://www.instagram.com/yourclub
+  instagram: "https://www.instagram.com/himalayanfckinnaur/",
   youtube: "",
   facebook: "",   // full link to your channel
   videos: [],    // YouTube video IDs, e.g. ["abc123XYZ00"]

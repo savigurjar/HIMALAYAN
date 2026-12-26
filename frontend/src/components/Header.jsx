@@ -10,7 +10,7 @@ const nav = [
   { label: "Fixtures & results", items: [["/fixtures", "Fixtures"], ["/results", "Results"]] },
   { label: "Our team", to: "/team" },
   { label: "Media", items: [["/gallery", "Gallery"]] },
-  { label: "News", to: "/news" },
+  { label: "Instagram", to: "/news" },
 ];
 
 const Header = () => {

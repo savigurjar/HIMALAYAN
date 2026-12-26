@@ -35,6 +35,7 @@ app.use(cookieParser());
 
 app.use("/user", authRouter);
 app.use("/applications", require("./routes/applicationRoute"));
+app.use("/instagram", require("./routes/instagramRoute"));
 
 app.get('/',(req,res)=>{
     res.send({
