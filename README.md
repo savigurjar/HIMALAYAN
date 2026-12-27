@@ -1,6 +1,6 @@
 # Himalayan FC Kinnaur
 
-<img src="frontend/public/club-logo.jpg" alt="Himalayan FC Kinnaur logo" width="120">
+<img src="frontend/public/logo.png" alt="Himalayan FC Kinnaur logo" width="120">
 
 The website of Himalayan FC Kinnaur, a football club. It has club news, fixtures and results, team and gallery pages, a jersey enquiry page, membership and registration forms, and user accounts.
 

@@ -96,7 +96,7 @@ const Hero = () => {
             <div className="flex items-center gap-4">
               <div className="relative">
                 <img
-                  src="/logoo.png"
+                  src="/logo.png"
                   alt="Himalayan FC Kinnaur Logo"
                   className="w-24 h-24 object-contain"
                 />
