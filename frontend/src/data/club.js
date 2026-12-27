@@ -5,15 +5,15 @@ export const club = {
   intro: "[Two lines about your club: where you play and what you stand for.]",
   about: "[Your club's story: when it started, who it trains and what you want to achieve.]",
   values: ["Discipline", "Teamwork", "Excellence"],
-  email: "[your email]",
-  phone: "[your phone number]",
+  email: "himalayanfckinnaur@gmail.com",
+  phone: "+91 80914 01530",
   address: "[your ground or office address]",
   instagram: "https://www.instagram.com/himalayanfckinnaur/",
-  youtube: "",
-  facebook: "",   // full link to your channel
+  youtube: "", // full link to your channel
+  facebook: "https://www.facebook.com/himalayanfckinnaur/",
   videos: [],    // YouTube video IDs, e.g. ["abc123XYZ00"]
   logo: "/club-logo.jpg", // e.g. "/logo.png" (file in frontend/public)
-  whatsapp: "", // number with country code, digits only, e.g. "919812345678"
+  whatsapp: "918091401530", // number with country code, digits only
   teamPhoto: "",   // e.g. "/team.jpg" (files go in frontend/public)
   playerPhoto: "", // player shown in the About section
   partners: ["[Partner 1]", "[Partner 2]", "[Partner 3]"],
@@ -55,8 +55,4 @@ export const gallery = [
 
 // opponentLogo is optional, e.g. "/punjab.png" (file in frontend/public)
 // date format: "2027-01-10T16:00". Add score (e.g. "2-1") once a match is played.
-export const matches = [
-  { date: "", opponent: "[Opponent 1]", venue: "[Venue]", competition: "[Competition]", score: "", opponentLogo: "" },
-  { date: "", opponent: "[Opponent 2]", venue: "[Venue]", competition: "[Competition]", score: "", opponentLogo: "" },
-  { date: "", opponent: "[Opponent 3]", venue: "[Venue]", competition: "[Competition]", score: "", opponentLogo: "" },
-];
+export const matches = [];

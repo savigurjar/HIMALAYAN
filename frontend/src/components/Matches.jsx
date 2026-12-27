@@ -20,9 +20,20 @@ export const MatchRow = ({ match }) => (
       <Crest src={match.opponentLogo} name={match.opponent} />
       <span className="text-left">{match.opponent}</span>
     </div>
-    <span className={`justify-self-center rounded-full px-6 py-2 text-sm font-bold uppercase ${match.score ? "bg-club-red text-white" : "bg-club-red/20 text-club-red"}`}>
+    {/* <span className={`justify-self-center rounded-full px-6 py-2 text-sm font-bold uppercase ${match.score ? "bg-club-red text-white" : "bg-club-red/20 text-club-red"}`}>
       {match.score ? "Full time" : "Coming soon"}
-    </span>
+    </span> */}
+
+        <div className="flex flex-col items-center gap-2">
+      <span className={`rounded-full px-6 py-2 text-sm font-bold uppercase ${match.score ? "bg-club-red text-white" : "bg-club-red/20 text-club-red"}`}>
+        {match.score ? "Full time" : "Coming soon"}
+      </span>
+      {match.aiffLink && (
+        <a href={match.aiffLink} target="_blank" rel="noopener noreferrer" className="text-sm font-bold underline text-club-red">
+          View on AIFF
+        </a>
+      )}
+    </div>
   </div>
 );
 

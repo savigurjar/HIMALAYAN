@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+import { FaEnvelope, FaFacebook, FaInstagram, FaPhone, FaYoutube } from "react-icons/fa";
 import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
 import { logoutUser } from "../features/authSlice";
 import { club } from "../data/club";
@@ -28,7 +29,13 @@ const Header = () => {
     navigate("/");
   };
 
-  const socials = [["Instagram", club.instagram], ["Facebook", club.facebook], ["YouTube", club.youtube]].filter(([, url]) => url);
+  const socials = [
+    ["Instagram", club.instagram, FaInstagram],
+    ["Facebook", club.facebook, FaFacebook],
+    ["YouTube", club.youtube, FaYoutube],
+    ["Call us", club.phone && `tel:${club.phone.replace(/\s/g, "")}`, FaPhone],
+    ["Email us", club.email && `mailto:${club.email}`, FaEnvelope],
+  ].filter(([, url]) => url);
   const account = isAuthenticated
     ? [["/dashboard", "Dashboard"], ["/profile", "Profile"], ["/settings", "Settings"], ...(user?.role === "admin" ? [["/admin", "Admin"]] : [])]
     : [["/login", "Login"], ["/signup", "Join"]];
@@ -39,7 +46,11 @@ const Header = () => {
       {/* top strip: social and account links */}
       <div className="border-b border-white/25">
         <div className="max-w-6xl mx-auto pl-28 pr-4 h-9 flex items-center justify-end gap-4 text-xs">
-          {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="hidden sm:inline hover:underline">{name}</a>)}
+          {socials.map(([name, url, Icon]) => (
+            <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name} className="hover:text-white/70">
+              <Icon className="w-4 h-4" />
+            </a>
+          ))}
           {account.map(([to, label]) => <Link key={to} to={to} onClick={close} className="hover:underline">{label}</Link>)}
           {isAuthenticated && <button onClick={logout} className="hover:underline">Logout</button>}
         </div>
