@@ -162,7 +162,7 @@ const Header = () => {
         <nav
           className={`${
             open ? "flex" : "hidden"
-          } lg:flex absolute lg:static top-1 inset-x-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 bg-[#6e130b] lg:bg-transparent p-4 lg:p-0 lg:pl-6 rounded-b-lg lg:rounded-none shadow-xl lg:shadow-none`}
+          } lg:flex absolute lg:static top-full inset-x-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 bg-[#6e130b] lg:bg-transparent p-4 lg:p-0 lg:pl-6 rounded-b-lg lg:rounded-none shadow-xl lg:shadow-none`}
           ref={dropdownRef}
         >
           {nav.map((n) =>

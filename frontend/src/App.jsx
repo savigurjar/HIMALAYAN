@@ -121,7 +121,7 @@ function App() {
         <Route path="/admin" element={
           !isAuthenticated ? <Navigate to="/login" /> :
           user?.role !== "admin" ? <Navigate to="/dashboard" /> :
-          <AdminPanel />
+          <AppLayout><AdminPanel /></AppLayout>
         } />
       </Routes>
     </Suspense>

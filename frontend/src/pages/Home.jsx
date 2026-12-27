@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { club, gallery, jerseys } from "../data/club";
+import { club, jerseys } from "../data/club";
+import useGallery from "../hooks/useGallery";
 import { Heading, Photo, Section } from "../components/ui";
 import { CalendarButton, MatchList, MatchRow } from "../components/Matches";
 import { played, upcoming } from "../data/matches";
@@ -25,7 +26,10 @@ const ResultSlider = () => {
   );
 };
 
-const Home = () => (
+const Home = () => {
+  const photos = useGallery();
+
+  return (
   <div className="bg-white text-gray-900">
     <h1 className="sr-only">{club.name}</h1>
     <Section>
@@ -77,7 +81,7 @@ const Home = () => (
           ? club.videos.slice(0, 3).map((id) => (
               <iframe key={id} className="w-full aspect-video rounded-xl" src={`https://www.youtube-nocookie.com/embed/${id}`} title="Club video" allowFullScreen />
             ))
-          : gallery.slice(0, 3).map((g, i) => <Photo key={i} src={g.image} alt="Match photo" className="w-full aspect-video rounded-xl" />)}
+          : photos.slice(0, 3).map((g, i) => <Photo key={i} src={g.image} alt="Match photo" className="w-full aspect-video rounded-xl" />)}
       </div>
       <Link to="/gallery" className="mt-6 inline-block font-bold text-club-red">See the gallery →</Link>
     </Section>
@@ -88,6 +92,7 @@ const Home = () => (
       </div>
     </Section>
   </div>
-);
+  );
+};
 
 export default Home;

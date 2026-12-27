@@ -1,13 +1,18 @@
 import PageShell from "../components/PageShell";
 import { Heading, Photo } from "../components/ui";
-import { club, gallery } from "../data/club";
+import { club } from "../data/club";
+import useGallery from "../hooks/useGallery";
 
-const Gallery = () => (
+const Gallery = () => {
+  const photos = useGallery();
+
+  return (
   <PageShell title="Gallery">
     <div className="grid md:grid-cols-3 gap-6">
-      {gallery.map((g, i) => (
+      {photos.length === 0 && <p className="text-gray-500">Photos coming soon.</p>}
+      {photos.map((g, i) => (
         <figure key={i}>
-          <Photo src={g.image} alt="Match photo" className="w-full aspect-video rounded-xl" />
+          <Photo src={g.image} alt={g.caption || "Club photo"} className="w-full aspect-video rounded-xl" />
           <figcaption className="mt-2 text-gray-600">{g.caption}</figcaption>
         </figure>
       ))}
@@ -21,6 +26,7 @@ const Gallery = () => (
       </div>
     </section>
   </PageShell>
-);
+  );
+};
 
 export default Gallery;
