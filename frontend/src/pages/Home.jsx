@@ -7,19 +7,45 @@ import { CalendarButton, MatchList, MatchRow } from "../components/Matches";
 import { played, upcoming } from "../data/matches";
 import InstaFeed from "../components/InstaFeed";
 
-const pill = "inline-block rounded-full border border-white px-6 py-2 font-bold hover:bg-white hover:text-club-red";
+const pill =
+  "inline-block rounded-full border border-white px-6 py-2 font-bold hover:bg-white hover:text-club-red transition-colors";
 
 // one result at a time, chosen with the dots
 const ResultSlider = () => {
   const list = played.slice(-3).reverse();
   const [index, setIndex] = useState(0);
-  if (!list.length) return <p className="text-center text-gray-500">Results will appear after the first match.</p>;
+  const current = Math.min(index, Math.max(list.length - 1, 0));
+
+  if (!list.length) {
+    return (
+      <p className="text-center text-gray-500">
+        Results will appear after the first match.
+      </p>
+    );
+  }
+
   return (
     <div>
-      <MatchRow match={list[index]} />
-      <div className="mt-4 flex justify-center gap-2">
+      <div key={current} className="animate-fade-in">
+        <MatchRow match={list[current]} />
+      </div>
+      <div
+        className="mt-4 flex justify-center gap-2"
+        role="tablist"
+        aria-label="Latest results"
+      >
         {list.map((_, i) => (
-          <button key={i} onClick={() => setIndex(i)} aria-label={`Result ${i + 1}`} className={`h-2.5 w-2.5 rounded-full ${i === index ? "bg-club-red" : "bg-gray-300"}`} />
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            aria-selected={i === current}
+            aria-label={`Result ${i + 1}`}
+            onClick={() => setIndex(i)}
+            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 hover:scale-125 ${
+              i === current ? "bg-club-red scale-125" : "bg-gray-300"
+            }`}
+          />
         ))}
       </div>
     </div>
@@ -30,68 +56,195 @@ const Home = () => {
   const photos = useGallery();
 
   return (
-  <div className="bg-white text-gray-900">
-    <h1 className="sr-only">{club.name}</h1>
-    <Section>
-      <InstaFeed limit={3} />
-    </Section>
+    <div className="bg-white text-gray-900 overflow-x-hidden">
+      <style>{`
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to   { opacity: 1; }
+        }
+        @keyframes slowZoom {
+          from { transform: scale(1); }
+          to   { transform: scale(1.08); }
+        }
+        @keyframes gradientShift {
+          0%   { background-position: 0% 50%; }
+          50%  { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.7s ease-out both; }
+        .animate-fade-in    { animation: fadeIn 0.5s ease-out both; }
+        .animate-slow-zoom  { animation: slowZoom 12s ease-in-out infinite alternate; }
 
-    <Section title="Latest results">
-      <ResultSlider />
-    </Section>
+        /* Gradient text: #EF3230 -> #20A24A -> white */
+        .hero-gradient-text {
+          background-image: linear-gradient(
+            90deg,
+            #EF3230 0%,
+            #20A24A 50%,
+            #ffffff 100%
+          );
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          -webkit-text-fill-color: transparent;
+          animation: gradientShift 6s ease-in-out infinite;
+        }
 
-    <div className="bg-club-red text-white">
-      <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
-        <Photo src={club.playerPhoto} alt="Player photo" className="w-full aspect-[4/5] max-h-96 rounded-xl" />
-        <div>
-          <Heading light>About the club</Heading>
-          <p className="mb-6">{club.about}</p>
-          <Link to="/signup" className={pill}>Join us</Link>
+        @media (prefers-reduced-motion: reduce) {
+          .animate-fade-in-up,
+          .animate-fade-in,
+          .animate-slow-zoom,
+          .hero-gradient-text { animation: none; }
+        }
+      `}</style>
+
+      <h1 className="sr-only">{club.name}</h1>
+
+      {club.bannerImage && (
+        <div className="relative w-full min-h-screen overflow-hidden">
+          <img
+            src={club.bannerImage}
+            alt={`${club.name} banner`}
+            className="absolute inset-0 w-full h-full object-cover animate-slow-zoom"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
+
+          <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 text-center">
+            <p className="animate-fade-in-up hero-gradient-text font-head font-bold uppercase text-4xl md:text-6xl tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
+              {club.name}
+            </p>
+            {club.tagline && (
+              <p
+                className="animate-fade-in-up hero-gradient-text mt-3 max-w-xl text-base md:text-lg tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+                style={{ animationDelay: "0.15s" }}
+              >
+                {club.tagline}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      <Section>
+        <InstaFeed limit={3} />
+      </Section>
+
+      <Section title="Latest results">
+        <ResultSlider />
+      </Section>
+
+      <div className="bg-club-red text-white">
+        <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+          <Photo
+            src={club.playerPhoto}
+            alt="Player photo"
+            className="w-full aspect-[4/5] max-h-96 rounded-xl transition-transform duration-500 hover:scale-[1.02]"
+          />
+          <div>
+            <Heading light>About the club</Heading>
+            <p className="mb-6">{club.about}</p>
+            <Link
+              to="/signup"
+              className={`${pill} hover:scale-105 inline-block transition-transform`}
+            >
+              Join us
+            </Link>
+          </div>
         </div>
       </div>
+
+      <Section title="Upcoming fixtures">
+        <MatchList
+          list={upcoming.slice(0, 3)}
+          empty="New fixtures will be announced soon."
+        />
+        <Link
+          to="/fixtures"
+          className="mt-6 inline-block font-bold text-club-red hover:underline"
+        >
+          View all fixtures →
+        </Link>
+      </Section>
+
+      <Photo src={club.teamPhoto} alt="Team photo" className="w-full h-64 md:h-96" />
+
+      <Section title="Shop merch">
+        <div className="flex gap-4 overflow-x-auto snap-x pb-3">
+          {jerseys.map((j) => (
+            <Link
+              key={j.name}
+              to="/jersey"
+              className="snap-start shrink-0 w-64 border border-gray-200 rounded-xl p-3 text-center hover:border-club-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+            >
+              <Photo
+                src={j.image}
+                alt={j.name}
+                className="w-full aspect-square rounded-lg"
+              />
+              <p className="mt-3 font-bold">{j.name}</p>
+              <p className="text-club-red">{j.price}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <div className="border-y border-gray-200 text-center px-4 py-12">
+        <Heading>Get every fixture on your phone</Heading>
+        <CalendarButton />
+      </div>
+
+      <Section title="Photos and videos">
+        <div className="grid md:grid-cols-3 gap-4">
+          {club.videos?.length
+            ? club.videos
+                .slice(0, 3)
+                .map((id) => (
+                  <iframe
+                    key={id}
+                    className="w-full aspect-video rounded-xl transition-shadow duration-300 hover:shadow-xl"
+                    src={`https://www.youtube-nocookie.com/embed/${id}`}
+                    title="Club video"
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                ))
+            : photos
+                .slice(0, 3)
+                .map((g, i) => (
+                  <Photo
+                    key={g._id || i}
+                    src={g.image}
+                    alt="Match photo"
+                    className="w-full aspect-video rounded-xl transition-transform duration-500 hover:scale-[1.02]"
+                  />
+                ))}
+        </div>
+        <Link
+          to="/gallery"
+          className="mt-6 inline-block font-bold text-club-red hover:underline"
+        >
+          See the gallery →
+        </Link>
+      </Section>
+
+      <Section title="Our partners">
+        <div className="grid sm:grid-cols-3 gap-4">
+          {club.partners.map((p, i) => (
+            <div
+              key={i}
+              className="border border-gray-200 rounded-xl p-6 text-center text-gray-600 transition-all duration-300 hover:border-club-red hover:shadow-md hover:-translate-y-1"
+            >
+              {p}
+            </div>
+          ))}
+        </div>
+      </Section>
     </div>
-
-    <Section title="Upcoming fixtures">
-      <MatchList list={upcoming.slice(0, 3)} empty="New fixtures will be announced soon." />
-      <Link to="/fixtures" className="mt-6 inline-block font-bold text-club-red">View all fixtures →</Link>
-    </Section>
-
-    <Photo src={club.teamPhoto} alt="Team photo" className="w-full h-64 md:h-96" />
-
-    <Section title="Shop merch">
-      <div className="flex gap-4 overflow-x-auto snap-x pb-3">
-        {jerseys.map((j) => (
-          <Link key={j.name} to="/jersey" className="snap-start shrink-0 w-64 border border-gray-200 rounded-xl p-3 text-center">
-            <Photo src={j.image} alt={j.name} className="w-full aspect-square rounded-lg" />
-            <p className="mt-3 font-bold">{j.name}</p>
-            <p className="text-club-red">{j.price}</p>
-          </Link>
-        ))}
-      </div>
-    </Section>
-
-    <div className="border-y border-gray-200 text-center px-4 py-12">
-      <Heading>Get every fixture on your phone</Heading>
-      <CalendarButton />
-    </div>
-
-    <Section title="Photos and videos">
-      <div className="grid md:grid-cols-3 gap-4">
-        {club.videos.length
-          ? club.videos.slice(0, 3).map((id) => (
-              <iframe key={id} className="w-full aspect-video rounded-xl" src={`https://www.youtube-nocookie.com/embed/${id}`} title="Club video" allowFullScreen />
-            ))
-          : photos.slice(0, 3).map((g, i) => <Photo key={i} src={g.image} alt="Match photo" className="w-full aspect-video rounded-xl" />)}
-      </div>
-      <Link to="/gallery" className="mt-6 inline-block font-bold text-club-red">See the gallery →</Link>
-    </Section>
-
-    <Section title="Our partners">
-      <div className="grid sm:grid-cols-3 gap-4">
-        {club.partners.map((p, i) => <div key={i} className="border border-gray-200 rounded-xl p-6 text-center text-gray-600">{p}</div>)}
-      </div>
-    </Section>
-  </div>
   );
 };
 

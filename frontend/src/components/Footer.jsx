@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { FaFacebook, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
+import {
+  FaFacebook,
+  FaInstagram,
+  FaWhatsapp,
+  FaXTwitter,
+  FaYoutube,
+  FaLinkedinIn,
+} from "react-icons/fa6";
 import { club } from "../data/club";
 import axiosClient from "../utils/axiosClient";
 
@@ -29,7 +36,9 @@ const CommunityForm = () => {
       setStatus("success");
       form.reset();
     } catch (err) {
-      setNote(err.response?.data?.message || "Could not send. Please try again.");
+      setNote(
+        err.response?.data?.message || "Could not send. Please try again."
+      );
       setStatus("error");
     } finally {
       setLoading(false);
@@ -39,13 +48,21 @@ const CommunityForm = () => {
   return (
     <form onSubmit={submit} className="space-y-3">
       <div>
-        <p className="font-head uppercase text-xl tracking-wide">Join our community</p>
+        <p className="font-head uppercase text-xl tracking-wide">
+          Join our community
+        </p>
         <p className="text-white/70 text-xs mt-1">
           Get updates on trials, fixtures and club news.
         </p>
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
-        <input className={input} name="name" placeholder="Name" maxLength={60} required />
+        <input
+          className={input}
+          name="name"
+          placeholder="Name"
+          maxLength={60}
+          required
+        />
         <input
           className={input}
           name="phoneNumber"
@@ -55,8 +72,15 @@ const CommunityForm = () => {
           required
         />
       </div>
-      <input className={input} name="emailId" type="email" placeholder="Email" required />
+      <input
+        className={input}
+        name="emailId"
+        type="email"
+        placeholder="Email"
+        required
+      />
       <button
+        type="submit"
         disabled={loading}
         className="rounded-full bg-white text-club-red font-bold px-8 py-2 hover:bg-[#20A24A] hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
@@ -64,9 +88,11 @@ const CommunityForm = () => {
       </button>
       {note && (
         <p
-          role="status"
+          role={status === "error" ? "alert" : "status"}
           aria-live="polite"
-          className={`text-sm ${status === "error" ? "text-red-200" : "text-[#20A24A]"}`}
+          className={`text-sm ${
+            status === "error" ? "text-red-200" : "text-[#20A24A]"
+          }`}
         >
           {note}
         </p>
@@ -80,6 +106,8 @@ const Footer = () => {
     ["Instagram", club.instagram, FaInstagram],
     ["Facebook", club.facebook, FaFacebook],
     ["YouTube", club.youtube, FaYoutube],
+    ["X", club.twitter, FaXTwitter],
+    ["LinkedIn", club.linkedin, FaLinkedinIn],
   ].filter(([, url]) => url);
 
   const quickLinks = [
@@ -103,7 +131,9 @@ const Footer = () => {
               alt={club.name}
               className="h-16 w-16 object-contain shrink-0"
             />
-            <p className="font-head uppercase text-2xl leading-none">{club.name}</p>
+            <p className="font-head uppercase text-2xl leading-none">
+              {club.name}
+            </p>
           </div>
           <p className="text-white/70 max-w-xs">
             Building the beautiful game in the mountains.
@@ -126,7 +156,10 @@ const Footer = () => {
         </div>
 
         {/* Quick links */}
-        <nav className="md:col-span-2 flex flex-col gap-2" aria-label="Quick links">
+        <nav
+          className="md:col-span-2 flex flex-col gap-2"
+          aria-label="Quick links"
+        >
           <p className="font-head uppercase text-xs tracking-widest text-white/60">
             Explore
           </p>
