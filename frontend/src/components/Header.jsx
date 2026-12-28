@@ -10,7 +10,7 @@ const nav = [
   {
     label: "Our club",
     items: [
-      ["/our-club", "About us"],
+      // ["/our-club", "About us"],
       ["/membership", "Membership"],
       ["/registrations", "Registrations"],
     ],
@@ -23,6 +23,7 @@ const nav = [
     ],
   },
   { label: "Our team", to: "/team" },
+  { label: "About us", to: "/our-club" },
   {
     label: "Media",
     items: [["/gallery", "Gallery"]],

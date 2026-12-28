@@ -14,6 +14,8 @@ export const club = {
   videos: [],    // YouTube video IDs, e.g. ["abc123XYZ00"]
   logo: "/logo.png", // e.g. "/logo.png" (file in frontend/public)
   bannerImage: "/banner.jpg",
+  bannerImage2: "/banner2.jpeg",
+  mainTeamPhoto: "/team.jpeg",
   teamPhoto: "/team.png",
   whatsapp: "918091401530", // number with country code, digits only
   partners: ["[Partner 1]", "[Partner 2]", "[Partner 3]"],

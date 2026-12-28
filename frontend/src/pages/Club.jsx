@@ -115,48 +115,7 @@ const Club = () => {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] bg-[size:48px_48px]" />
         </div>
 
-        {/* <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-28 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-head uppercase tracking-[0.35em] text-xs text-white/80"
-          >
-            #ForTheFootballForTheKinnaur
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mt-4 text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight"
-          >
-            {club.name}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="mx-auto mt-5 max-w-2xl text-white/85 text-lg"
-          >
-            From the tribal heart of Himachal Pradesh — putting Kinnaur on the
-            national football map.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
-          >
-            <span className="rounded-full bg-white/15 px-4 py-2 text-sm backdrop-blur-sm border border-white/20">
-              Founded 14 April 2022 · Reckong Peo
-            </span>
-            <span className="rounded-full bg-white/15 px-4 py-2 text-sm backdrop-blur-sm border border-white/20">
-              Kalpa Mini Stadium
-            </span>
-          </motion.div>
-        </div> */}
+        
 
         {/* angled bottom */}
         <div className="absolute -bottom-1 left-0 right-0 h-10 bg-white [clip-path:polygon(0_100%,100%_0,100%_100%)]" />
@@ -169,7 +128,7 @@ const Club = () => {
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <motion.div variants={fadeUp}>
             <Photo
-              src={club.teamPhoto}
+              src={club.bannerImage2}
               alt="Himalayan FC Kinnaur team"
               className="w-full aspect-video rounded-2xl shadow-xl ring-1 ring-black/5"
             />
@@ -318,7 +277,7 @@ const Club = () => {
 
           <motion.div variants={fadeUp} className="order-1 md:order-2">
             <Photo
-              src={club.stadiumPhoto || club.teamPhoto}
+              src={club.stadiumPhoto || club.mainTeamPhoto}
               alt="Kalpa Mini Stadium"
               className="w-full aspect-video rounded-2xl shadow-xl ring-1 ring-black/5"
             />
