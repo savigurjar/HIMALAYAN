@@ -42,9 +42,8 @@ const ResultSlider = () => {
             aria-selected={i === current}
             aria-label={`Result ${i + 1}`}
             onClick={() => setIndex(i)}
-            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 hover:scale-125 ${
-              i === current ? "bg-club-red scale-125" : "bg-gray-300"
-            }`}
+            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 hover:scale-125 ${i === current ? "bg-club-red scale-125" : "bg-gray-300"
+              }`}
           />
         ))}
       </div>
@@ -171,7 +170,29 @@ const Home = () => {
         </Link>
       </Section>
 
-      <Photo src={club.teamPhoto} alt="Team photo" className="w-full h-64 md:h-96" />
+       {/* {club.teamPhoto && (
+        <div className="bg-club-red px-4 pt-8">
+          <img src={club.teamPhoto} alt={`${club.name} team`} className="mx-auto block w-full max-w-6xl h-auto" />
+        </div>
+      )}  */}
+      
+      {club.teamPhoto && (
+  <section className="bg-gradient-to-b from-club-red to-[#6e130b] text-white overflow-hidden">
+    <div className="max-w-6xl mx-auto px-4 pt-12">
+      <div className="text-center mb-6">
+        <h2 className="font-head font-bold uppercase text-4xl md:text-5xl">Our team</h2>
+        {/* <p className="mt-2 text-white/80">{club.values.join(" · ")}</p> */}
+        <Link to="/team" className={`${pill} mt-5`}>Meet the squad</Link>
+      </div>
+      <img
+        src={club.teamPhoto}
+        alt={`${club.name} team`}
+        loading="lazy"
+        className="block w-full h-auto"
+      />
+    </div>
+  </section>
+)}
 
       <Section title="Shop merch">
         <div className="flex gap-4 overflow-x-auto snap-x pb-3">
@@ -202,27 +223,27 @@ const Home = () => {
         <div className="grid md:grid-cols-3 gap-4">
           {club.videos?.length
             ? club.videos
-                .slice(0, 3)
-                .map((id) => (
-                  <iframe
-                    key={id}
-                    className="w-full aspect-video rounded-xl transition-shadow duration-300 hover:shadow-xl"
-                    src={`https://www.youtube-nocookie.com/embed/${id}`}
-                    title="Club video"
-                    loading="lazy"
-                    allowFullScreen
-                  />
-                ))
+              .slice(0, 3)
+              .map((id) => (
+                <iframe
+                  key={id}
+                  className="w-full aspect-video rounded-xl transition-shadow duration-300 hover:shadow-xl"
+                  src={`https://www.youtube-nocookie.com/embed/${id}`}
+                  title="Club video"
+                  loading="lazy"
+                  allowFullScreen
+                />
+              ))
             : photos
-                .slice(0, 3)
-                .map((g, i) => (
-                  <Photo
-                    key={g._id || i}
-                    src={g.image}
-                    alt="Match photo"
-                    className="w-full aspect-video rounded-xl transition-transform duration-500 hover:scale-[1.02]"
-                  />
-                ))}
+              .slice(0, 3)
+              .map((g, i) => (
+                <Photo
+                  key={g._id || i}
+                  src={g.image}
+                  alt="Match photo"
+                  className="w-full aspect-video rounded-xl transition-transform duration-500 hover:scale-[1.02]"
+                />
+              ))}
         </div>
         <Link
           to="/gallery"

@@ -13,10 +13,10 @@ export const club = {
   facebook: "https://www.facebook.com/himalayanfckinnaur/",
   videos: [],    // YouTube video IDs, e.g. ["abc123XYZ00"]
   logo: "/logo.png", // e.g. "/logo.png" (file in frontend/public)
-  bannerImage: "/banner.jpeg",
+  bannerImage: "/banner.jpg",
   teamPhoto: "/team.png",
   whatsapp: "918091401530", // number with country code, digits only
-  teamPhoto: "",   // e.g. "/team.jpg" (files go in frontend/public)
+
   playerPhoto: "", // player shown in the About section
   partners: ["[Partner 1]", "[Partner 2]", "[Partner 3]"],
   youtube: "https://youtube.com/@himalayanfckinnaur?si=6Od90qGMm_I85JHD",
