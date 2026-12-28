@@ -42,3 +42,4 @@ const ApplyForm = ({ type, label, options }) => {
 };
 
 export default ApplyForm;
+

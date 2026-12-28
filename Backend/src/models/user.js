@@ -52,6 +52,8 @@ const userSchema = new Schema({
         country: String
     },
 
+    // address: { type: String, maxLength: 300 },
+
     profileImage: {
         type: String // image URL
     },
