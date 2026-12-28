@@ -5,7 +5,7 @@ const Application = require("../models/application");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
 const router = express.Router();
-const fields = ["type", "name", "emailId", "phoneNumber", "option", "message"];
+const fields = ["type", "name", "emailId", "phoneNumber", "option", "message", "address"];
 
 router.post("/", rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }), async (req, res) => {
     try {
@@ -17,6 +17,7 @@ router.post("/", rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 }), async (req,
             data[key] = value;
         }
         if (!validator.isEmail(data.emailId || "")) throw new Error("A valid email is required");
+        if (data.type === "jersey" && !data.address?.trim()) throw new Error("Delivery address is required");
 
         await Application.create(data);
         res.status(201).json({ message: "Thank you! We have received your details." });

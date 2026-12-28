@@ -7,6 +7,7 @@ const applicationSchema = new mongoose.Schema({
     phoneNumber: { type: String, required: true, trim: true, maxLength: 20 },
     option: { type: String, trim: true, maxLength: 60 }, // plan, role or jersey size
     message: { type: String, trim: true, maxLength: 500 },
+        address: { type: String, trim: true, maxLength: 300 },
 }, { timestamps: true });
 
 module.exports = mongoose.model("application", applicationSchema);

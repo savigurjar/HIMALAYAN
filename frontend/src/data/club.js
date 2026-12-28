@@ -24,6 +24,7 @@ twitter: "https://x.com/hfckinnaur",
 linkedin: "https://www.linkedin.com/company/himalayan-fc-kinnaur/home/",
 tagline: "Building the beautiful game in the mountains.",
 playerPhotos: ["/player1.jpeg", "/player2.jpeg", "/player3.jpeg"],
+about: "Founded on 14 April 2022 in Reckong Peo, we became the first Himachal club to reach the Hero Elite League semifinals (2023-24).",
 };
 
 // Shown on the Jersey, Membership and Registration pages

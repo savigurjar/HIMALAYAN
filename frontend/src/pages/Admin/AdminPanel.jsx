@@ -58,11 +58,11 @@ const Overview = () => {
 
   const stats = data
     ? [
-        ["Members", data.users, "from-club-red to-[#8f180f]"],
-        ["Admins", data.admins, "from-[#71140B] to-[#B92013]"],
-        ["Applications", data.applications, "from-[#20A24A] to-[#0f6b2e]"],
-        ["Gallery photos", data.photos, "from-gray-700 to-gray-900"],
-      ]
+      ["Members", data.users, "from-club-red to-[#8f180f]"],
+      ["Admins", data.admins, "from-[#71140B] to-[#B92013]"],
+      ["Applications", data.applications, "from-[#20A24A] to-[#0f6b2e]"],
+      ["Gallery photos", data.photos, "from-gray-700 to-gray-900"],
+    ]
     : [];
 
   return (
@@ -289,6 +289,7 @@ const Applications = () => {
                       {a.phoneNumber}
                     </a>
                   </p>
+                  {a.address && <p className="text-gray-600">Address: {a.address}</p>}
                   {a.option && <p>{a.option}</p>}
                   {a.message && <p className="text-gray-600">{a.message}</p>}
                   <div className="flex justify-between pt-2 text-xs text-gray-500">
@@ -374,9 +375,8 @@ const AddAccount = () => {
       {note && (
         <p
           role="status"
-          className={`text-sm font-medium ${
-            ok ? "text-[#0f6b2e]" : "text-club-red"
-          }`}
+          className={`text-sm font-medium ${ok ? "text-[#0f6b2e]" : "text-club-red"
+            }`}
         >
           {note}
         </p>
@@ -439,11 +439,10 @@ const Admin = () => {
                 <button
                   key={id}
                   onClick={() => setActive(id)}
-                  className={`relative rounded-full px-5 py-2 font-head uppercase text-sm border transition-all ${
-                    isActive
+                  className={`relative rounded-full px-5 py-2 font-head uppercase text-sm border transition-all ${isActive
                       ? "text-white border-transparent"
                       : "border-gray-300 text-gray-700 hover:border-club-red hover:text-club-red"
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <motion.span

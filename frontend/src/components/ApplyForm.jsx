@@ -3,7 +3,7 @@ import axiosClient from "../utils/axiosClient";
 
 const input = "w-full rounded-lg bg-white border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500";
 
-const ApplyForm = ({ type, label, options }) => {
+const ApplyForm = ({ type, label, options, showAddress = false, addressLabel = "Address" }) => {
   const [status, setStatus] = useState({ text: "", ok: false });
   const [sending, setSending] = useState(false);
 
@@ -28,6 +28,9 @@ const ApplyForm = ({ type, label, options }) => {
       <input className={input} name="name" placeholder="Full name" maxLength={60} required />
       <input className={input} name="emailId" type="email" placeholder="Email" required />
       <input className={input} name="phoneNumber" type="tel" placeholder="Phone number" maxLength={20} required />
+      {showAddress && (
+        <textarea className={input} name="address" placeholder={`${addressLabel} (house, village/town, district, state, PIN)`} aria-label={addressLabel} maxLength={300} rows={3} required />
+      )}
       <select className={`${input}`} name="option" defaultValue="" required>
         <option value="" disabled>{label}</option>
         {options.map((o) => <option key={o}>{o}</option>)}
