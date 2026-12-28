@@ -161,109 +161,80 @@ const Home = () => {
         </div>
       </div> */}
       <section
-  aria-labelledby="about-club-heading"
-  className="relative overflow-hidden bg-gradient-to-br from-[#b30000] via-club-red to-[#7a0000] text-white"
->
-  {/* Subtle hexagon / snow-mountain texture */}
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(circle_at_20%_20%,#fff_1px,transparent_1px),radial-gradient(circle_at_80%_0%,#fff_1.5px,transparent_1.5px)] [background-size:36px_36px]"
-  />
-  {/* Soft white glow behind the photo */}
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute -left-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-white/10 blur-3xl"
-  />
-
-  <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
-    {club.playerPhotos?.length > 0 && (
-      <div className="group relative">
-        {/* Offset frame */}
-        <div
-          aria-hidden="true"
-          className="absolute -inset-2 rounded-2xl border border-white/25 transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
-        />
-        <PhotoSlider
-          images={club.playerPhotos}
-          alt={`${club.name ?? 'Club'} player photos`}
-          className="relative w-full aspect-[4/5] max-h-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 transition-transform duration-500 ease-out group-hover:scale-[1.02] will-change-transform"
-        />
-        {/* Bottom fade for legibility */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 rounded-b-2xl bg-gradient-to-t from-black/45 to-transparent"
-        />
-      </div>
-    )}
-
-    <div>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/70">
-        #ForTheFootballForTheKinnaur
-      </p>
-
-      <Heading light>
-        <span id="about-club-heading">About the club</span>
-      </Heading>
-
-      <div
-        aria-hidden="true"
-        className="my-5 h-1 w-16 rounded-full bg-gradient-to-r from-green-600 via-white to-green-600"
-      />
-
-      <p className="mb-8 max-w-prose text-base/7 text-white/90 md:text-lg/8">
-        {club.about}
-      </p>
-
-      <div className="flex flex-wrap items-center gap-4">
-        <Link
-          to="/signup"
-          className={`${pill} inline-flex items-center gap-2 px-6 py-3 font-semibold shadow-lg shadow-black/20 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white will-change-transform`}
-        >
-          Join us
-          <span aria-hidden="true">→</span>
-        </Link>
-
-        <a
-          href="#programs"
-          className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 font-semibold text-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Explore programs
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-  <Section title="Shop merch">
-  <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-1 px-1">
-    {jerseys.map((j) => (
-      <Link
-        key={j.name}
-        to="/jersey"
-        className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-gray-200 p-2.5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-club-red hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club-red"
+        aria-labelledby="about-club-heading"
+        className="relative overflow-hidden bg-gradient-to-br from-[#b30000] via-club-red to-[#7a0000] text-white"
       >
-        <div className="relative w-full aspect-square overflow-hidden rounded-lg flex items-center justify-center">
-          <Photo
-            src={j.image}
-            alt={j.name}
-            className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
-          />
-          <span className="absolute left-1.5 top-1.5 rounded-full bg-club-red px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-            Official
-          </span>
+        {/* Subtle hexagon / snow-mountain texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(circle_at_20%_20%,#fff_1px,transparent_1px),radial-gradient(circle_at_80%_0%,#fff_1.5px,transparent_1.5px)] [background-size:36px_36px]"
+        />
+        {/* Soft white glow behind the photo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-white/10 blur-3xl"
+        />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
+          {club.playerPhotos?.length > 0 && (
+            <div className="group relative">
+              {/* Offset frame */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2 rounded-2xl border border-white/25 transition-transform duration-500 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
+              />
+              <PhotoSlider
+                images={club.playerPhotos}
+                alt={`${club.name ?? 'Club'} player photos`}
+                className="relative w-full aspect-[4/5] max-h-96 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/20 transition-transform duration-500 ease-out group-hover:scale-[1.02] will-change-transform"
+              />
+              {/* Bottom fade for legibility */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 rounded-b-2xl bg-gradient-to-t from-black/45 to-transparent"
+              />
+            </div>
+          )}
+
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/70">
+              #ForTheFootballForTheKinnaur
+            </p>
+
+            <Heading light>
+              <span id="about-club-heading">About the club</span>
+            </Heading>
+
+            <div
+              aria-hidden="true"
+              className="my-5 h-1 w-16 rounded-full bg-gradient-to-r from-green-600 via-white to-green-600"
+            />
+
+            <p className="mb-8 max-w-prose text-base/7 text-white/90 md:text-lg/8">
+              {club.about}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/signup"
+                className={`${pill} inline-flex items-center gap-2 px-6 py-3 font-semibold shadow-lg shadow-black/20 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white will-change-transform`}
+              >
+                Join us
+                <span aria-hidden="true">→</span>
+              </Link>
+
+              <a
+                href="#programs"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 font-semibold text-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Explore programs
+              </a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <p className="mt-2 text-sm font-bold leading-tight">{j.name}</p>
-        <p className="mt-0.5 text-sm font-semibold text-club-red">{j.price}</p>
 
-        <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-700 transition-colors group-hover:text-club-red">
-          View
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-        </span>
-      </Link>
-    ))}
-  </div>
-</Section>
 
       <Section title="Upcoming fixtures">
         <MatchList
@@ -278,11 +249,7 @@ const Home = () => {
         </Link>
       </Section>
 
-      {/* {club.teamPhoto && (
-        <div className="bg-club-red px-4 pt-8">
-          <img src={club.teamPhoto} alt={`${club.name} team`} className="mx-auto block w-full max-w-6xl h-auto" />
-        </div>
-      )}  */}
+
 
       {club.teamPhoto && (
         <section className="bg-gradient-to-b from-club-red to-[#6e130b] text-white overflow-hidden">
@@ -302,31 +269,44 @@ const Home = () => {
         </section>
       )}
 
-      <Section title="Shop merch">
-        <div className="flex gap-4 overflow-x-auto snap-x pb-3">
-          {jerseys.map((j) => (
-            <Link
-              key={j.name}
-              to="/jersey"
-              className="snap-start shrink-0 w-64 border border-gray-200 rounded-xl p-3 text-center hover:border-club-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-            >
-              <Photo
-                src={j.image}
-                alt={j.name}
-                className="w-full aspect-square rounded-lg"
-              />
-              <p className="mt-3 font-bold">{j.name}</p>
-              <p className="text-club-red">{j.price}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
+
 
       <div className="border-y border-gray-200 text-center px-4 py-12">
         <Heading>Get every fixture on your phone</Heading>
         <CalendarButton />
       </div>
+      <Section title="Shop merch">
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-1 px-1">
+          {jerseys.map((j) => (
+            <Link
+              key={j.name}
+              to="/jersey"
+              className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-gray-200 p-2.5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-club-red hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club-red"
+            >
+              <div className="relative w-full aspect-square overflow-hidden rounded-lg flex items-center justify-center">
+                <Photo
+                  src={j.image}
+                  alt={j.name}
+                  className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+                <span className="absolute left-1.5 top-1.5 rounded-full bg-club-red px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                  Official
+                </span>
+              </div>
 
+              <p className="mt-2 text-sm font-bold leading-tight">{j.name}</p>
+              <p className="mt-0.5 text-sm font-semibold text-club-red">{j.price}</p>
+
+              <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-700 transition-colors group-hover:text-club-red">
+                View
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      
       <Section title="Photos and videos">
         <div className="grid md:grid-cols-3 gap-4">
           {club.videos?.length

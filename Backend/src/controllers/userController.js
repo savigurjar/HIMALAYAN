@@ -15,7 +15,14 @@ const signToken = (u) => jwt.sign(
     { expiresIn: "1d" }
 );
 
-const publicUser = (u) => ({ firstName: u.firstName, emailId: u.emailId, _id: u._id, role: u.role });
+const publicUser = (u) => ({
+  firstName: u.firstName,
+  lastName: u.lastName,
+  emailId: u.emailId,
+  _id: u._id,
+  role: u.role,
+  profileImage: u.profileImage,
+});
 
 // only these fields may be set when an account is created
 const pick = (body, keys) => Object.fromEntries(keys.filter((k) => body[k] !== undefined).map((k) => [k, body[k]]));

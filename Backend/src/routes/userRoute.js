@@ -30,24 +30,40 @@ authRouter.delete('/deleteProfile', userMiddleware, deleteProfile)
 // update
 authRouter.put('/updateProfile', userMiddleware, updateProfile)
 
+// authRouter.get("/check", userMiddleware, (req, res) => {
+//   try {
+//     const user = req.result;
+//     const reply = {
+//       firstName: user.firstName,
+//       emailId: user.emailId,
+//       role: user.role,
+      
+//     }
+//     res.status(200).json({
+//       user: reply,
+//       message: "Valid User"
+//     });
+//   } catch (error) {
+//     res.status(500).json({
+//       message: "Server error",
+//       error: error.message
+//     });
+//   }
+// });
+
 authRouter.get("/check", userMiddleware, (req, res) => {
   try {
     const user = req.result;
     const reply = {
       firstName: user.firstName,
+      lastName: user.lastName,
       emailId: user.emailId,
       role: user.role,
-      
-    }
-    res.status(200).json({
-      user: reply,
-      message: "Valid User"
-    });
+      profileImage: user.profileImage,   // <-- add this
+    };
+    res.status(200).json({ user: reply, message: "Valid User" });
   } catch (error) {
-    res.status(500).json({
-      message: "Server error",
-      error: error.message
-    });
+    res.status(500).json({ message: "Server error", error: error.message });
   }
 });
 
