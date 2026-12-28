@@ -16,8 +16,6 @@ export const club = {
   bannerImage: "/banner.jpg",
   teamPhoto: "/team.png",
   whatsapp: "918091401530", // number with country code, digits only
-
-  playerPhoto: "", // player shown in the About section
   partners: ["[Partner 1]", "[Partner 2]", "[Partner 3]"],
   youtube: "https://youtube.com/@himalayanfckinnaur?si=6Od90qGMm_I85JHD",
 twitter: "https://x.com/hfckinnaur",
@@ -28,8 +26,8 @@ playerPhotos: ["/player1.jpeg", "/player2.jpeg", "/player3.jpeg"],
 
 // Shown on the Jersey, Membership and Registration pages
 export const jerseys = [
-  { name: "Home jersey", price: "[Price]", image: "" }, // image: e.g. "/jersey-home.jpg" (file in frontend/public)
-  { name: "Away jersey", price: "[Price]", image: "" },
+  { name: "Home jersey", price: "[Price]", image: "/homekit.png" }, // image: e.g. "/jersey-home.jpg" (file in frontend/public)
+  { name: "Away jersey", price: "[Price]", image: "/away.png" },
   { name: "Training jersey", price: "[Price]", image: "" },
 ];
 
