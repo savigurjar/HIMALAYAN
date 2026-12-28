@@ -6,6 +6,7 @@ import { Heading, Photo, Section } from "../components/ui";
 import { CalendarButton, MatchList, MatchRow } from "../components/Matches";
 import { played, upcoming } from "../data/matches";
 import InstaFeed from "../components/InstaFeed";
+import PhotoSlider from "../components/PhotoSlider";
 
 const pill =
   "inline-block rounded-full border border-white px-6 py-2 font-bold hover:bg-white hover:text-club-red transition-colors";
@@ -137,26 +138,28 @@ const Home = () => {
         <ResultSlider />
       </Section>
 
-      <div className="bg-club-red text-white">
-        <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
-          <Photo
-            src={club.playerPhoto}
-            alt="Player photo"
-            className="w-full aspect-[4/5] max-h-96 rounded-xl transition-transform duration-500 hover:scale-[1.02]"
-          />
-          <div>
-            <Heading light>About the club</Heading>
-            <p className="mb-6">{club.about}</p>
-            <Link
-              to="/signup"
-              className={`${pill} hover:scale-105 inline-block transition-transform`}
-            >
-              Join us
-            </Link>
-          </div>
-        </div>
-      </div>
+    <div className="bg-club-red text-white">
+  <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+    {club.playerPhotos?.length > 0 && (
+      <PhotoSlider
+        images={club.playerPhotos}
+        alt={`${club.name ?? 'Club'} player photos`}
+        className="w-full aspect-[4/5] max-h-96 rounded-xl overflow-hidden transition-transform duration-500 ease-out hover:scale-[1.02] will-change-transform"
+      />
+    )}
 
+    <div>
+      <Heading light>About the club</Heading>
+      <p className="mb-6">{club.about}</p>
+      <Link
+        to="/signup"
+        className={`${pill} inline-block transition-transform duration-300 ease-out hover:scale-105 will-change-transform`}
+      >
+        Join us
+      </Link>
+    </div>
+  </div>
+</div>
       <Section title="Upcoming fixtures">
         <MatchList
           list={upcoming.slice(0, 3)}

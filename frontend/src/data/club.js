@@ -23,6 +23,7 @@ export const club = {
 twitter: "https://x.com/hfckinnaur",
 linkedin: "https://www.linkedin.com/company/himalayan-fc-kinnaur/home/",
 tagline: "Building the beautiful game in the mountains.",
+playerPhotos: ["/player1.jpeg", "/player2.jpeg", "/player3.jpeg"],
 };
 
 // Shown on the Jersey, Membership and Registration pages
