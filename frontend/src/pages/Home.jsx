@@ -306,7 +306,7 @@
 //         </div>
 //       </Section>
 
-      
+
 //       <Section title="Photos and videos">
 //         <div className="grid md:grid-cols-3 gap-4">
 //           {club.videos?.length
@@ -440,9 +440,8 @@ const ResultSlider = () => {
             aria-selected={i === current}
             aria-label={`Result ${i + 1}`}
             onClick={() => setIndex(i)}
-            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 hover:scale-125 ${
-              i === current ? "bg-club-red scale-125" : "bg-gray-300"
-            }`}
+            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 hover:scale-125 ${i === current ? "bg-club-red scale-125" : "bg-gray-300"
+              }`}
           />
         ))}
       </div>
@@ -699,13 +698,12 @@ const Home = () => {
                   Join us
                   <span aria-hidden="true">→</span>
                 </Link>
-
-                <a
-                  href="#programs"
+                <Link
+                  to="/our-club"
                   className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 font-semibold text-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Explore programs
-                </a>
+                </Link>
               </div>
             </div>
           </Reveal>
@@ -812,23 +810,23 @@ const Home = () => {
           <div className="grid md:grid-cols-3 gap-4">
             {club.videos?.length
               ? club.videos.slice(0, 3).map((id) => (
-                  <iframe
-                    key={id}
-                    className="w-full aspect-video rounded-xl transition-shadow duration-300 hover:shadow-xl"
-                    src={`https://www.youtube-nocookie.com/embed/${id}`}
-                    title="Club video"
-                    loading="lazy"
-                    allowFullScreen
-                  />
-                ))
+                <iframe
+                  key={id}
+                  className="w-full aspect-video rounded-xl transition-shadow duration-300 hover:shadow-xl"
+                  src={`https://www.youtube-nocookie.com/embed/${id}`}
+                  title="Club video"
+                  loading="lazy"
+                  allowFullScreen
+                />
+              ))
               : photos.slice(0, 3).map((g, i) => (
-                  <Photo
-                    key={g._id || i}
-                    src={g.image}
-                    alt="Match photo"
-                    className="w-full aspect-video rounded-xl transition-transform duration-500 hover:scale-[1.02]"
-                  />
-                ))}
+                <Photo
+                  key={g._id || i}
+                  src={g.image}
+                  alt="Match photo"
+                  className="w-full aspect-video rounded-xl transition-transform duration-500 hover:scale-[1.02]"
+                />
+              ))}
           </div>
           <Link
             to="/gallery"
