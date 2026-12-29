@@ -7,6 +7,7 @@ import { logoutUser } from "../features/authSlice";
 import { club } from "../data/club";
 
 const nav = [
+  { label: "About us", to: "/our-club" },
   {
     label: "Our club",
     items: [
@@ -23,7 +24,7 @@ const nav = [
     ],
   },
   { label: "Our team", to: "/team" },
-  { label: "About us", to: "/our-club" },
+  
   {
     label: "Media",
     items: [["/gallery", "Gallery"]],
