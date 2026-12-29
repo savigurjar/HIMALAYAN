@@ -571,10 +571,10 @@ const Facilities = () => {
               <h3 className="text-2xl font-bold text-[#030859] mb-4">Facility Support</h3>
               <div className="space-y-4">
                 {[
-                  { icon: Phone, label: "24/7 Support", value: "+91 98765 43210" },
-                  { icon: Mail, label: "Email", value: "facilities@hsa.com" },
+                  { icon: Phone, label: "Phone", value: "+91 80914 01530" },
+                  { icon: Mail, label: "Email", value: "himalayanfckinnaur@gmail.com" },
                   { icon: Clock, label: "Operating Hours", value: "5:00 AM - 11:00 PM" },
-                  { icon: MapPin, label: "Location", value: "Manali, Himachal Pradesh" }
+                  { icon: MapPin, label: "Location", value: "Reckong Peo, Kinnaur, Himachal Pradesh" }
                 ].map((contact, index) => (
                   <div key={index} className="flex items-center gap-3 p-3 bg-white/80 rounded-xl">
                     <contact.icon className="w-5 h-5 text-[#5FD4E2]" />

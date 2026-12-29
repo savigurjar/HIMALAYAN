@@ -1,15 +1,12 @@
 // Everything shown on the homepage lives here. Replace the [placeholders].
 export const club = {
   name: "Himalayan FC Kinnaur",
-  tagline: "Rise Higher",
-  intro: "[Two lines about your club: where you play and what you stand for.]",
-  about: "[Your club's story: when it started, who it trains and what you want to achieve.]",
+  intro: "Founded on 14 April 2022 in Reckong Peo, Kinnaur, we take football from the tribal heart of Himachal Pradesh to the national stage.",
   values: ["Discipline", "Teamwork", "Excellence"],
   email: "himalayanfckinnaur@gmail.com",
   phone: "+91 80914 01530",
-  address: "[your ground or office address]",
+  address: "Reckong Peo, Kinnaur, Himachal Pradesh",
   instagram: "https://www.instagram.com/himalayanfckinnaur/",
-  youtube: "", // full link to your channel
   facebook: "https://www.facebook.com/himalayanfckinnaur/",
   videos: [],    // YouTube video IDs, e.g. ["abc123XYZ00"]
   logo: "/logo.png", // e.g. "/logo.png" (file in frontend/public)
@@ -29,14 +26,14 @@ about: "Founded on 14 April 2022 in Reckong Peo, we became the first Himachal cl
 
 // Shown on the Jersey, Membership and Registration pages
 export const jerseys = [
-  { name: "Home jersey", price: "[Price]", image: "/homekit.jpg" }, // image: e.g. "/jersey-home.jpg" (file in frontend/public)
-  { name: "Away jersey", price: "[Price]", image: "/away.jpg" },
-  { name: "Training jersey", price: "[Price]", image: "" },
+  { name: "Home jersey", price: "Price on request", image: "/homekit.jpg" }, // image: e.g. "/jersey-home.jpg" (file in frontend/public)
+  { name: "Away jersey", price: "Price on request", image: "/away.jpg" },
+  { name: "Training jersey", price: "Price on request", image: "" },
 ];
 
 export const plans = [
-  { name: "Supporter", price: "[Price]", perks: ["[Benefit 1]", "[Benefit 2]"] },
-  { name: "Member", price: "[Price]", perks: ["[Benefit 1]", "[Benefit 2]", "[Benefit 3]"] },
+  { name: "Supporter", price: "Price on request", perks: [] },
+  { name: "Member", price: "Price on request", perks: [] },
 ];
 
 export const roles = ["Player trial", "Matchday volunteer", "Press accreditation", "Coach"];

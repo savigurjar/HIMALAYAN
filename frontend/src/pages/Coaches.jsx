@@ -493,7 +493,7 @@ const Coaches = () => {
               </motion.button>
               <button className="px-8 py-3 rounded-xl bg-white/80 backdrop-blur-sm text-[#030859] font-semibold border border-[#030859]/20 hover:border-[#030859]/40 transition-colors shadow-sm">
                 <Phone className="w-5 h-5 inline mr-2" />
-                Call: +91 98765 43210
+                Call: +91 80914 01530
               </button>
             </div>
           </div>

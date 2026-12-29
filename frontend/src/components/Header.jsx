@@ -100,6 +100,7 @@ const Header = () => {
 
   return (
     <header
+      ref={dropdownRef}
       className={`sticky top-0 z-50 bg-gradient-to-r from-club-red to-[#6e130b] text-white transition-shadow duration-300 ${scrolled ? "shadow-lg" : "shadow-md"
         }`}
     >
@@ -170,7 +171,7 @@ const Header = () => {
               {isAuthenticated ? (
                 <>
                   <img
-                    src={user?.profileImage || "/default-avatar.png"}
+                    src={user?.profileImage || club.logo}
                     alt={`${user?.firstName || ""} ${user?.lastName || ""}`.trim() || "Profile"}
                     className="w-6 h-6 rounded-full object-cover border border-white/40"
                   />

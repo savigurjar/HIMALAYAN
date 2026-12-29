@@ -737,8 +737,8 @@ const FacilitiesShowcase = () => {
               <h3 className="text-2xl font-bold text-[#030859] mb-3">Facility Support</h3>
               <div className="space-y-3">
                 {[
-                  { icon: Phone, label: "24/7 Support", value: "+1 (555) 123-4567" },
-                  { icon: Mail, label: "Email", value: "facilities@hsa.com" },
+                  { icon: Phone, label: "Phone", value: "+91 80914 01530" },
+                  { icon: Mail, label: "Email", value: "himalayanfckinnaur@gmail.com" },
                   { icon: Clock, label: "Operating Hours", value: "5:00 AM - 11:00 PM" }
                 ].map((contact, index) => (
                   <div key={index} className="flex items-center gap-3 p-3 rounded-xl bg-white/80">

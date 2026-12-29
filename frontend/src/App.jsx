@@ -38,25 +38,10 @@ const News = lazy(() => import('./pages/News'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Fixtures = lazy(() => import('./pages/Fixtures'));
 
-const About = () => (
-  <div className="min-h-screen bg-black text-white p-8">
-    <div className="max-w-7xl mx-auto">
-      <h1 className="text-4xl font-bold mb-6">About Himalayan FC Kinnaur</h1>
-      <p className="text-gray-300">About page content coming soon...</p>
-    </div>
-  </div>
-);
 
 
 
-const Contact = () => (
-  <div className="min-h-screen bg-black text-white p-8">
-    <div className="max-w-7xl mx-auto">
-      <h1 className="text-4xl font-bold mb-6">Contact Us</h1>
-      <p className="text-gray-300">Contact page content coming soon...</p>
-    </div>
-  </div>
-);
+const Contact = lazy(() => import('./pages/Contact'));
 
 const FAQ = () => (
   <div className="min-h-screen bg-black text-white p-8">
@@ -107,7 +92,7 @@ function App() {
         <Route path="/jersey" element={<AppLayout><Jersey /></AppLayout>} />
         <Route path="/membership" element={<AppLayout><Membership /></AppLayout>} />
         <Route path="/registrations" element={<AppLayout><Registrations /></AppLayout>} />
-        <Route path="/about" element={<AppLayout><About /></AppLayout>} />
+        <Route path="/about" element={<Navigate to="/our-club" replace />} />
         <Route path="/facilities" element={<AppLayout><Facilities /></AppLayout>} />
         <Route path="/contact" element={<AppLayout><Contact /></AppLayout>} />
         <Route path="/faq" element={<AppLayout><FAQ /></AppLayout>} />
