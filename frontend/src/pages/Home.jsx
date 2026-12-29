@@ -362,6 +362,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { club, jerseys } from "../data/club";
+import JerseySlider from "../components/JerseySlider";
 import useGallery from "../hooks/useGallery";
 import { Heading, Photo, Section } from "../components/ui";
 import { CalendarButton, MatchList, MatchRow } from "../components/Matches";
@@ -773,12 +774,8 @@ const Home = () => {
                 style={{ animationDelay: `${i * 80}ms` }}
                 className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-gray-200 p-2.5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-club-red hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club-red"
               >
-                <div className="relative w-full aspect-square overflow-hidden rounded-lg flex items-center justify-center">
-                  <Photo
-                    src={j.image}
-                    alt={j.name}
-                    className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
+                <div className="relative">
+                  <JerseySlider images={j.images} alt={j.name} swipe={false} />
                   <span className="absolute left-1.5 top-1.5 rounded-full bg-club-red px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                     Official
                   </span>

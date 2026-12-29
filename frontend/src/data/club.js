@@ -26,9 +26,9 @@ about: "Founded on 14 April 2022 in Reckong Peo, we became the first Himachal cl
 
 // Shown on the Jersey, Membership and Registration pages
 export const jerseys = [
-  { name: "Home jersey", price: "₹1,000", image: "/homekit.jpg" },
-  { name: "Away jersey", price: "₹1,000", image: "/away.jpg" },
-  { name: "Training jersey", price: "₹800", image: "" },
+  { name: "Home jersey", price: "₹1,000", images: ["/home-front.jpg", "/home-back.jpg"] },
+  { name: "Away jersey", price: "₹1,000", images: ["/away-front.jpg", "/away-back.jpg"] },
+  { name: "Training jersey", price: "₹800", images: ["/training-front.jpg", "/training-back.jpg"] },
 ];
 
 export const plans = [

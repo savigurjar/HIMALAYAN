@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import ApplyForm from "../components/ApplyForm";
+import JerseySlider from "../components/JerseySlider";
 import { jerseys } from "../data/club";
 
 const SIZES = ["S", "M", "L", "XL"];
@@ -106,18 +107,7 @@ const Jersey = () => {
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-club-red to-[#20A24A] opacity-0 group-hover:opacity-100 transition-opacity" />
 
-              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gray-50">
-                {j.image ? (
-                  <img
-                    src={j.image}
-                    alt={j.name}
-                    loading="lazy"
-                    className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                ) : (
-                  <span className="text-xs text-gray-400">[Photo]</span>
-                )}
-              </div>
+              <JerseySlider images={j.images} alt={j.name} />
 
               <h2 className="mt-3 text-sm font-bold leading-tight text-[#71140B]">
                 {j.name}
