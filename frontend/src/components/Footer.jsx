@@ -121,8 +121,8 @@ const Footer = () => {
   const hasAddress = club.address && !club.address.startsWith("[");
 
   return (
-    <footer className="bg-club-red text-white text-sm">
-      <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-12 gap-8">
+    <footer className="bg-club-red text-white text-sm ">
+      <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-12 gap-8 -ml-6 md:-ml-0">
         {/* Brand */}
         <div className="md:col-span-4 space-y-3">
           <div className="flex items-center gap-3">
@@ -135,10 +135,10 @@ const Footer = () => {
               {club.name}
             </p>
           </div>
-          <p className="text-white/70 max-w-xs">
+          <p className="text-white/70 max-w-xs ml-2">
             Building the beautiful game in the mountains.
           </p>
-          <div className="flex gap-4 pt-1">
+          <div className="flex gap-4 pt-1 ml-2">
             {socials.map(([name, url, Icon]) => (
               <a
                 key={name}

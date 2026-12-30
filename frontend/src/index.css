@@ -17,5 +17,6 @@
   .max-w-6xl.mx-auto { padding-inline: 1.5rem; }
 }
 @media (min-width: 1024px) {
-  .max-w-6xl.mx-auto { padding-left: 8rem; padding-right: 2rem; }
+  .max-w-6xl.mx-auto { padding-left: 4rem; padding-right: 2rem; }
+    /* .max-w-6xl.mx-auto { padding-inline: 2rem; } */
 }
