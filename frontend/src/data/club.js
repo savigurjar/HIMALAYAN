@@ -15,7 +15,12 @@ export const club = {
   mainTeamPhoto: "/team.jpeg",
   teamPhoto: "/team.png",
   whatsapp: "918091401530", // number with country code, digits only
-  partners: ["[Partner 1]", "[Partner 2]", "[Partner 3]"],
+  partners: [
+    { name: "RSNR", logo: "/partners/rsnr.png" },
+    { name: "vivo", logo: "/partners/vivo.png" },
+    { name: "Sairag Gymkhana", logo: "/partners/sairag.png" },
+    { name: "Ambition", logo: "" },
+  ],
   youtube: "https://youtube.com/@himalayanfckinnaur?si=6Od90qGMm_I85JHD",
 twitter: "https://x.com/hfckinnaur",
 linkedin: "https://www.linkedin.com/company/himalayan-fc-kinnaur/home/",

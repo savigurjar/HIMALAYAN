@@ -565,6 +565,42 @@ const Home = () => {
           .shimmer-line,
           .gradient-border { animation: none !important; }
         }
+
+
+        /* Shine sweep across partner card on hover */
+.partner-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.partner-shine:hover::before {
+  transform: translateX(120%);
+}
+
+/* Soft animated outer glow for hovered cards */
+@keyframes partnerGlow {
+  0%, 100% { box-shadow: 0 10px 30px -10px rgba(239, 50, 48, 0.25); }
+  50%      { box-shadow: 0 14px 36px -8px rgba(32, 162, 74, 0.30); }
+}
+.partner-glow:hover {
+  animation: partnerGlow 3s ease-in-out infinite;
+}
+
+/* Dotted radial accent background (snow / hex vibe) */
+.partner-dots {
+  background-image: radial-gradient(rgba(113, 20, 11, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
       `}</style>
 
       <h1 className="sr-only">{club.name}</h1>
@@ -765,41 +801,40 @@ const Home = () => {
 
       {/* MERCH */}
       <Reveal>
-        <Section title="Shop merch">
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-1 px-1">
-            {jerseys.map((j, i) => (
-              <Link
-                key={j.name}
-                to="/jersey"
-                style={{ animationDelay: `${i * 80}ms` }}
-                className="group snap-start shrink-0 w-44 sm:w-52 rounded-xl border border-gray-200 p-2.5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-club-red hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-club-red"
+  <Section title="Shop merch">
+    <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      {jerseys.map((j) => (
+        <Link
+          key={j.name}
+          to="/jersey"
+          className="group relative overflow-hidden rounded-2xl bg-white p-3 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+        >
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-club-red to-[#20A24A] opacity-0 transition-opacity group-hover:opacity-100" />
+
+          <JerseySlider images={j.images} alt={j.name} />
+
+          <p className="mt-3 text-sm font-bold leading-tight text-[#71140B]">
+            {j.name}
+          </p>
+          <p className="mt-1 text-base font-extrabold text-club-red">
+            {j.price}
+          </p>
+
+          <div className="mt-3 flex flex-wrap justify-center gap-1">
+            {["S", "M", "L", "XL"].map((s) => (
+              <span
+                key={s}
+                className="rounded-full border border-gray-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-gray-600 transition-colors group-hover:border-club-red/40"
               >
-                <div className="relative">
-                  <JerseySlider images={j.images} alt={j.name} swipe={false} />
-                  <span className="absolute left-1.5 top-1.5 rounded-full bg-club-red px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                    Official
-                  </span>
-                </div>
-
-                <p className="mt-2 text-sm font-bold leading-tight">{j.name}</p>
-                <p className="mt-0.5 text-sm font-semibold text-club-red">
-                  {j.price}
-                </p>
-
-                <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-700 transition-colors group-hover:text-club-red">
-                  View
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
-                </span>
-              </Link>
+                {s}
+              </span>
             ))}
           </div>
-        </Section>
-      </Reveal>
+        </Link>
+      ))}
+    </div>
+  </Section>
+</Reveal>
 
       {/* MEDIA */}
       <Reveal>
@@ -835,21 +870,86 @@ const Home = () => {
       </Reveal>
 
       {/* PARTNERS */}
-      <Reveal>
+      {/* <Reveal>
         <Section title="Our partners">
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {club.partners.map((p, i) => (
               <div
-                key={i}
+                key={p.name}
                 style={{ animationDelay: `${i * 100}ms` }}
-                className="gradient-border rounded-xl p-6 text-center text-gray-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                className="gradient-border rounded-xl p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
-                {p}
+                {p.logo ? (
+                  <img
+                    src={p.logo}
+                    alt={p.name}
+                    loading="lazy"
+                    className="mx-auto h-20 w-full object-contain"
+                  />
+                ) : (
+                  <span className="flex h-20 items-center justify-center text-2xl font-bold text-[#71140B]">
+                    {p.name}
+                  </span>
+                )}
+                <p className="mt-3 text-sm font-semibold text-gray-600">{p.name}</p>
               </div>
             ))}
           </div>
         </Section>
-      </Reveal>
+      </Reveal> */}
+
+      <Reveal>
+  <Section title="Our partners">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {club.partners.map((p, i) => (
+        <div
+          key={p.name || i}
+          style={{ animationDelay: `${i * 100}ms` }}
+          className="gradient-border partner-shine partner-glow group relative overflow-hidden rounded-2xl bg-white p-6 text-center transition-all duration-500 ease-out hover:-translate-y-2"
+        >
+          {/* Soft dotted texture */}
+          <div
+            aria-hidden="true"
+            className="partner-dots pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
+          />
+
+          {/* Top gradient accent bar */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-club-red via-[#20A24A] to-club-red opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
+
+          {/* Logo / fallback */}
+          <div className="relative z-10 flex h-20 items-center justify-center">
+            {p.logo ? (
+              <img
+                src={p.logo}
+                alt={p.name}
+                loading="lazy"
+                className="max-h-20 w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110"
+              />
+            ) : (
+              <span className="text-2xl font-extrabold tracking-tight text-[#71140B] transition-colors duration-300 group-hover:text-club-red">
+                {p.name}
+              </span>
+            )}
+          </div>
+
+          {/* Partner name */}
+          <p className="relative z-10 mt-3 text-sm font-semibold text-gray-600 transition-colors duration-300 group-hover:text-[#71140B]">
+            {p.name}
+          </p>
+
+          {/* Bottom shimmer line */}
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-3 h-0.5 w-0 rounded-full bg-gradient-to-r from-club-red to-[#20A24A] transition-all duration-500 group-hover:w-12"
+          />
+        </div>
+      ))}
+    </div>
+  </Section>
+</Reveal>
     </div>
   );
 };
