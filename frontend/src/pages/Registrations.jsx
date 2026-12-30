@@ -92,7 +92,7 @@ const Registrations = () => {
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-head uppercase tracking-[0.35em] text-xs text-white/80"
+            className="font-head uppercase text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.35em] break-words text-white/80"
           >
             #ForTheFootballForTheKinnaur
           </motion.p>

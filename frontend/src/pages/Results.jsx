@@ -6,7 +6,7 @@ const Results = () => (
     <section className="relative overflow-hidden bg-gradient-to-br from-club-red via-[#8f180f] to-[#6e130b] text-white">
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#20A24A_0,transparent_45%),radial-gradient(circle_at_80%_0%,#ffffff_0,transparent_40%)]" />
       <div className="relative max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
-        <p className="font-head uppercase tracking-[0.35em] text-xs text-white/80">#ForTheFootballForTheKinnaur</p>
+        <p className="font-head uppercase text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.35em] break-words text-white/80">#ForTheFootballForTheKinnaur</p>
         <h1 className="mt-4 text-4xl md:text-6xl font-extrabold">Results</h1>
         <p className="mx-auto mt-5 max-w-2xl text-white/85 text-lg">Match results for Himalayan FC Kinnaur.</p>
       </div>

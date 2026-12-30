@@ -691,7 +691,7 @@ const Home = () => {
           className="pointer-events-none absolute -left-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-white/10 blur-3xl animate-float"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14">
           {club.playerPhotos?.length > 0 && (
             <Reveal>
               <div className="group relative">
@@ -714,7 +714,7 @@ const Home = () => {
 
           <Reveal delay={120}>
             <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/70">
+              <p className="mb-3 break-words text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.25em] text-white/70">
                 #ForTheFootballForTheKinnaur
               </p>
 

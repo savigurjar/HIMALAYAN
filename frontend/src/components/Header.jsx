@@ -549,7 +549,7 @@ const Header = () => {
         {/* Desktop nav + mobile nav */}
         <nav
           className={`${open ? "flex" : "hidden"
-            } lg:flex absolute lg:static top-full inset-x-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-5 bg-[#6e130b] lg:bg-transparent p-4 lg:p-0 lg:pl-4 rounded-b-lg lg:rounded-none shadow-xl lg:shadow-none`}
+            } lg:flex max-h-[calc(100dvh-6.25rem)] overflow-y-auto lg:max-h-none lg:overflow-visible absolute lg:static top-full inset-x-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-5 bg-[#6e130b] lg:bg-transparent p-4 lg:p-0 lg:pl-4 rounded-b-lg lg:rounded-none shadow-xl lg:shadow-none`}
         >
           {nav.map((n) =>
             n.to ? (

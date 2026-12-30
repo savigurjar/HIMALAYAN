@@ -47,7 +47,7 @@ const ThemePage = ({ title, intro, children }) => (
       </div>
       <Link to="/dashboard" className="relative z-10 inline-block m-4 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">← Back to dashboard</Link>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative max-w-6xl mx-auto px-4 pt-4 pb-16 md:pb-24 text-center">
-        <p className="font-head uppercase tracking-[0.35em] text-xs text-white/80">#ForTheFootballForTheKinnaur</p>
+        <p className="font-head uppercase text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.35em] break-words text-white/80">#ForTheFootballForTheKinnaur</p>
         <h1 className="mt-4 text-4xl md:text-6xl font-extrabold">{title}</h1>
         <p className="mx-auto mt-5 max-w-2xl text-white/85 text-lg">{intro}</p>
       </motion.div>

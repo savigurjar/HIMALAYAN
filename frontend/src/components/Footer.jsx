@@ -122,7 +122,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-club-red text-white text-sm ">
-      <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-12 gap-8 -ml-6 md:-ml-0">
+      <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-12 gap-8">
         {/* Brand */}
         <div className="md:col-span-4 space-y-3">
           <div className="flex items-center gap-3">

@@ -267,7 +267,7 @@ const Applications = () => {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  className={`${card} space-y-1 text-sm`}
+                  className={`${card} min-w-0 space-y-1 text-sm [overflow-wrap:anywhere]`}
                 >
                   <div className="flex justify-between gap-2">
                     <p className="font-head font-bold uppercase text-lg text-[#71140B]">
