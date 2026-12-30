@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router";
 import { Heading, Photo } from "../components/ui";
 import { club } from "../data/club";
 
@@ -99,9 +100,11 @@ const tournaments = [
 ];
 
 const achievements = [
-  { title: "HP U-17 Youth League", result: "Runner-ups", season: "2022–23" },
-  { title: "HP U-17 Youth League", result: "Runner-ups", season: "2023–24" },
-  { title: "Hero Elite League", result: "Semi-finalists", season: "2023–24" },
+  { title: "HP U-17 Youth League", result: "Champions", season: "2024–25", image: "u17-champions-2024-25" },
+  { title: "Himachal U-13 Youth League", result: "Champions", season: "2024–25", image: "u13-champions-2024-25", poster: true },
+  { title: "HP U-17 Youth League", result: "Runners-up", season: "2023–24", image: "u17-2023-24" },
+  { title: "Hero Elite League", result: "Semi-finalists", season: "2023–24", image: "youth-cup-2023-24" },
+  { title: "HP U-17 Youth League", result: "Runners-up", season: "2022–23", image: "u17-2022-23" },
 ];
 
 const Club = () => {
@@ -393,30 +396,41 @@ const Club = () => {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid md:grid-cols-3 gap-6"
+          className="flex flex-wrap justify-center gap-6"
         >
-          {achievements.map((a, i) => (
+          {achievements.map((a) => (
             <motion.div
-              key={`${a.title}-${a.season}`}
+              key={a.image}
               variants={fadeUp}
               whileHover={{ y: -6 }}
-              className="relative rounded-3xl border border-gray-200 bg-white p-7 text-center shadow-sm hover:shadow-xl transition-shadow"
+              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] overflow-hidden rounded-3xl border border-gray-200 bg-white text-center shadow-sm hover:shadow-xl transition-shadow"
             >
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#20A24A] to-[#0f6b2e] text-white text-2xl shadow-lg">
-                🏆
+              <img
+                src={`/achievements/${a.image}.jpg`}
+                alt={`${a.title} ${a.season}`}
+                loading="lazy"
+                className={`w-full aspect-[3/2] bg-gray-100 ${a.poster ? "object-contain" : "object-cover"}`}
+              />
+              <div className="p-6">
+                <p className="text-xs uppercase tracking-widest text-gray-500">
+                  {a.season}
+                </p>
+                <h3 className="mt-2 text-lg font-bold text-[#71140B]">
+                  {a.title}
+                </h3>
+                <p className="mt-2 inline-block rounded-full bg-club-red/10 px-4 py-1 text-sm font-semibold text-club-red">
+                  {a.result}
+                </p>
               </div>
-              <p className="text-xs uppercase tracking-widest text-gray-500">
-                {a.season}
-              </p>
-              <h3 className="mt-2 text-lg font-bold text-[#71140B]">
-                {a.title}
-              </h3>
-              <p className="mt-2 inline-block rounded-full bg-club-red/10 px-4 py-1 text-sm font-semibold text-club-red">
-                {a.result}
-              </p>
             </motion.div>
           ))}
         </motion.div>
+
+        <div className="mt-8 text-center">
+          <Link to="/achievements" className="font-bold text-club-red hover:underline">
+            See the achievements →
+          </Link>
+        </div>
       </Section>
 
       {/* ================= VALUES (kept from existing data) ================= */}

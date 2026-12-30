@@ -361,6 +361,7 @@ const nav = [
     items: [["/academy", "Academy"],
     ["/coaches", "Coaches"],
     ["/facilities", "Facilities"],
+    ["/schedule", "Schedule"],
     ["/training", "Training"],
     ["/achievements", "Achievements"],]
   },
