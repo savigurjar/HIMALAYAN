@@ -661,11 +661,15 @@ const Home = () => {
         </div>
       )}
 
-      <Reveal>
+      {/* <Reveal>
         <Section>
           <InstaFeed limit={3} />
         </Section>
-      </Reveal>
+      </Reveal> */}
+
+      <Reveal>
+  <InstaFeed limit={3} />
+</Reveal>
 
       <Reveal>
         <Section title="Latest results">

@@ -7,3 +7,15 @@
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* page content starts in line with "About us" and ends in line with "Shop" */
+.max-w-6xl.mx-auto {
+  max-width: none;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .max-w-6xl.mx-auto { padding-inline: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .max-w-6xl.mx-auto { padding-left: 8rem; padding-right: 2rem; }
+}

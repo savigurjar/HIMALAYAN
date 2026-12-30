@@ -141,6 +141,7 @@ const InstaFeed = ({ limit = 6 }) => {
 
   /* ---------- Feed ---------- */
   return (
+    // <section className="max-w-6xl mx-auto px-4 py-14 md:py-20">
     <section className="max-w-6xl mx-auto px-4 py-14 md:py-20">
       <SectionHeader />
 
