@@ -24,7 +24,7 @@
 //     ],
 //   },
 //   { label: "Our team", to: "/team" },
-  
+
 //   {
 //     label: "Media",
 //     items: [["/gallery", "Gallery"]],
@@ -355,7 +355,15 @@ const nav = [
       ["/results", "Results"],
     ],
   },
-  { label: "Our team", to: "/team" },
+  // { label: "Our team", to: "/team" },
+  {
+    label: "Our academy",
+    items: [["/academy", "Academy"],
+    ["/coaches", "Coaches"],
+    ["/facilities", "Facilities"],
+    ["/training", "Training"],
+    ["/achievements", "Achievements"],]
+  },
   {
     label: "Media",
     items: [["/gallery", "Gallery"]],
@@ -433,9 +441,8 @@ const Header = () => {
   return (
     <header
       ref={dropdownRef}
-      className={`sticky top-0 z-50 bg-gradient-to-r from-club-red to-[#6e130b] text-white transition-shadow duration-300 ${
-        scrolled ? "shadow-lg" : "shadow-md"
-      }`}
+      className={`sticky top-0 z-50 bg-gradient-to-r from-club-red to-[#6e130b] text-white transition-shadow duration-300 ${scrolled ? "shadow-lg" : "shadow-md"
+        }`}
     >
       {/* Top utility bar — full width with small side padding */}
       <div className="border-b border-white/25">
@@ -477,9 +484,8 @@ const Header = () => {
                 <span>Account</span>
               )}
               <ChevronDown
-                className={`w-3 h-3 transition-transform duration-200 ${
-                  menu === "account" ? "rotate-180" : ""
-                }`}
+                className={`w-3 h-3 transition-transform duration-200 ${menu === "account" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 
@@ -541,9 +547,8 @@ const Header = () => {
 
         {/* Desktop nav + mobile nav */}
         <nav
-          className={`${
-            open ? "flex" : "hidden"
-          } lg:flex absolute lg:static top-full inset-x-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-5 bg-[#6e130b] lg:bg-transparent p-4 lg:p-0 lg:pl-4 rounded-b-lg lg:rounded-none shadow-xl lg:shadow-none`}
+          className={`${open ? "flex" : "hidden"
+            } lg:flex absolute lg:static top-full inset-x-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-5 bg-[#6e130b] lg:bg-transparent p-4 lg:p-0 lg:pl-4 rounded-b-lg lg:rounded-none shadow-xl lg:shadow-none`}
         >
           {nav.map((n) =>
             n.to ? (
@@ -563,17 +568,15 @@ const Header = () => {
                   onClick={() => setMenu(menu === n.label ? "" : n.label)}
                   aria-expanded={menu === n.label}
                   aria-haspopup="true"
-                  className={`${link} flex items-center gap-1 ${
-                    n.items.some(([to]) => to === pathname)
+                  className={`${link} flex items-center gap-1 ${n.items.some(([to]) => to === pathname)
                       ? "underline underline-offset-8"
                       : ""
-                  }`}
+                    }`}
                 >
                   {n.label}
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      menu === n.label ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 transition-transform duration-200 ${menu === n.label ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
