@@ -79,6 +79,7 @@ function App() {
   return (
     <Suspense fallback={spinner}>
       <Routes>
+        <Route path="*" element={<AppLayout><div className="py-24 text-center text-2xl">Page not found</div></AppLayout>} />
         <Route path="/" element={<AppLayout><Home /></AppLayout>} />
         <Route path="/login" element={isAuthenticated ? <Navigate to="/dashboard" /> : <AppLayout><Login /></AppLayout>} />
         <Route path="/signup" element={isAuthenticated ? <Navigate to="/dashboard" /> : <AppLayout><Signup /></AppLayout>} />
