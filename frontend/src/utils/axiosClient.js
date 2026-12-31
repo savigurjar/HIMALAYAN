@@ -1,15 +1,15 @@
-import axios from 'axios';
+import axios from "axios";
 
 const baseURL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
     ? "http://localhost:4000"
-    : "https://himalayan-dxw3.onrender.com");
+    : "https://api.himalayanfckinnaur.com");
 
 const axiosClient = axios.create({
   baseURL,
   withCredentials: true,
-  headers: { 'Content-Type': 'application/json' },
+  headers: { "Content-Type": "application/json" },
 });
 
 axiosClient.interceptors.response.use(
