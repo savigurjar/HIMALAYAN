@@ -1,15 +1,10 @@
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import { Award, Calendar, Dumbbell, MapPin, User, Users } from "lucide-react";
+import { User } from "lucide-react";
 
 const links = [
   ["/profile", "My profile", "Update your details and photo", User],
-  ["/training", "Training", "See training programmes", Dumbbell],
-  ["/schedule", "Schedule", "See the schedule", Calendar],
-  ["/coaches", "Coaches", "Meet the coaches", Users],
-  ["/facilities", "Facilities", "See our facilities", MapPin],
-  ["/achievements", "Achievements", "See club achievements", Award],
 ];
 
 const Dashboard = () => {
