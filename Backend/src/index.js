@@ -10,7 +10,15 @@ const cors = require("cors");
 // behind Render's proxy: needed so rate limits see the real client IP
 app.set("trust proxy", 1);
 
+// const allowedOrigins = [
+//   "https://himalayan-1-i8a4.onrender.com",
+//   "http://localhost:5173",
+//   process.env.FRONTEND_URL?.replace(/\/$/, ""),
+// ].filter(Boolean);
+
 const allowedOrigins = [
+  "https://himalayanfckinnaur.com",
+  "https://www.himalayanfckinnaur.com",
   "https://himalayan-1-i8a4.onrender.com",
   "http://localhost:5173",
   process.env.FRONTEND_URL?.replace(/\/$/, ""),
