@@ -58,7 +58,7 @@ const supports = [
   },
   {
     title: "Facilities & care",
-    text: "Kalpa Mini Stadium, full-sized pitches, AFC/AIFF licensed coaches, athletic diet, accommodation and an in-house physiotherapist.",
+    text: "Reckong Peo Mini Stadium, full-sized pitches, AFC/AIFF licensed coaches, athletic diet, accommodation and an in-house physiotherapist.",
     icon: "🏟️",
   },
 ];

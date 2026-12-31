@@ -255,11 +255,11 @@ const Club = () => {
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <motion.div variants={fadeUp} className="order-2 md:order-1">
             <h3 className="text-2xl md:text-3xl font-bold text-[#71140B]">
-              Kalpa Mini Stadium
+              Reckong Peo Mini Stadium
             </h3>
             <p className="mt-4 text-gray-700 leading-relaxed">
               Nestled in the frozen embrace of the Himalayas, our home stadium is
-              the <strong>Kalpa Mini Stadium</strong>. This ice-clad sanctuary
+              the <strong>Reckong Peo Mini Stadium</strong>. This ice-clad sanctuary
               serves as both our training ground and the hub for our ongoing
               programs — with full-sized pitches framed by snow-capped peaks.
             </p>
@@ -281,7 +281,7 @@ const Club = () => {
           <motion.div variants={fadeUp} className="order-1 md:order-2">
             <Photo
               src={club.stadiumPhoto || club.mainTeamPhoto}
-              alt="Kalpa Mini Stadium"
+              alt="Reckong Peo Mini Stadium"
               className="w-full aspect-video rounded-2xl shadow-xl ring-1 ring-black/5"
             />
           </motion.div>

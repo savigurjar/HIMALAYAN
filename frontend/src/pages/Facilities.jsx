@@ -16,7 +16,7 @@ const Facilities = () => (
         {facilities.map(([title, text]) => <Card key={title} title={title} text={text} />)}
       </div>
     </Section>
-    <Section eyebrow="Where we play" title="Kalpa Mini Stadium" grey>
+    <Section eyebrow="Where we play" title="Reckong Peo Mini Stadium" grey>
       <p className="mx-auto max-w-2xl text-center text-gray-700">
         Our home stadium serves as our training ground and the hub for our programmes.
       </p>

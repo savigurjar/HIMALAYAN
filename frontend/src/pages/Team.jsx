@@ -88,6 +88,22 @@ const Team = () => {
         <div className="absolute -bottom-1 left-0 right-0 h-10 bg-white [clip-path:polygon(0_100%,100%_0,100%_100%)]" />
       </section>
 
+      {/* ================= TEAM PHOTOS ================= */}
+      <section className="max-w-6xl mx-auto px-4 py-14">
+        <SectionTitle eyebrow="Match day" title="Our squads" />
+        <div className="grid md:grid-cols-2 gap-6">
+          {["/photos/squad-yellow.jpg", "/photos/squad-red.jpg"].map((src) => (
+            <img
+              key={src}
+              src={src}
+              alt="Himalayan FC Kinnaur squad lined up before a match"
+              loading="lazy"
+              className="w-full rounded-3xl shadow-lg"
+            />
+          ))}
+        </div>
+      </section>
+
       {/* ================= SQUAD ================= */}
       {positions.map((position, idx) => {
         const group = players.filter((p) => p.position === position);

@@ -1,10 +1,13 @@
 import { Link } from "react-router";
 import { useSelector } from "react-redux";
 import { motion } from "framer-motion";
-import { User } from "lucide-react";
+import { ClipboardCheck, Flame, ShieldCheck, User } from "lucide-react";
 
 const links = [
   ["/profile", "My profile", "Update your details and photo", User],
+  ["/warm-up", "Warm-up guide", "Get ready to train and play", Flame],
+  ["/match-day", "Match day checklist", "What to pack and do", ClipboardCheck],
+  ["/code-of-conduct", "Code of conduct", "How we behave as a club", ShieldCheck],
 ];
 
 const Dashboard = () => {

@@ -27,6 +27,9 @@ const Achievements = lazy(() => import('./pages/Achievement'));
 const AdminPanel = lazy(() => import('./pages/Admin/AdminPanel'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Profile = lazy(() => import('./pages/Profile'));
+const WarmUp = lazy(() => import('./pages/WarmUp'));
+const MatchDay = lazy(() => import('./pages/MatchDay'));
+const CodeOfConduct = lazy(() => import('./pages/CodeOfConduct'));
 
 const Jersey = lazy(() => import('./pages/Jersey'));
 const Membership = lazy(() => import('./pages/Membership'));
@@ -100,6 +103,9 @@ function App() {
         <Route path="/contact" element={<AppLayout><Contact /></AppLayout>} />
         <Route path="/faq" element={<AppLayout><FAQ /></AppLayout>} />
         <Route path="/dashboard" element={isAuthenticated ? <AppLayout><Dashboard /></AppLayout> : <Navigate to="/login" />} />
+        <Route path="/warm-up" element={isAuthenticated ? <AppLayout><WarmUp /></AppLayout> : <Navigate to="/login" />} />
+        <Route path="/match-day" element={isAuthenticated ? <AppLayout><MatchDay /></AppLayout> : <Navigate to="/login" />} />
+        <Route path="/code-of-conduct" element={isAuthenticated ? <AppLayout><CodeOfConduct /></AppLayout> : <Navigate to="/login" />} />
         <Route path="/profile" element={isAuthenticated ? <AppLayout><Profile /></AppLayout> : <Navigate to="/login" />} />
         {/* <Route path="/training" element={isAuthenticated ? <AppLayout><Training /></AppLayout> : <Navigate to="/login" />} />
         <Route path="/coaches" element={isAuthenticated ? <AppLayout><Coaches /></AppLayout> : <Navigate to="/login" />} />

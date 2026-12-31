@@ -35,6 +35,11 @@ const explore = [
   ["/achievements", "Achievements"],
 ];
 
+const photos = [
+  ["/photos/academy-camp.jpg", "Players and coaches together on the training ground in Kinnaur"],
+  ["/photos/academy-training.jpg", "Young players celebrating with their coaches after training"],
+];
+
 const Academy = () => (
   <ThemePage
     title="Our Academy"
@@ -56,7 +61,15 @@ const Academy = () => (
       </div>
     </Section>
 
-    <Section eyebrow="Home ground" title="Kalpa Mini Stadium">
+    <Section eyebrow="Our players" title="On the ground">
+      <div className="grid md:grid-cols-2 gap-6 items-start">
+        {photos.map(([src, alt]) => (
+          <img key={src} src={src} alt={alt} loading="lazy" className="w-full rounded-3xl shadow-lg" />
+        ))}
+      </div>
+    </Section>
+
+    <Section eyebrow="Home ground" title="Reckong Peo Mini Stadium">
       <p className="mx-auto max-w-2xl text-center text-gray-700">
         Our home stadium serves as our training ground and the hub for our programmes.
       </p>
