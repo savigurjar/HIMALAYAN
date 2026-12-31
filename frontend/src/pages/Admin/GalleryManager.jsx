@@ -216,6 +216,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import axiosClient from "../../utils/axiosClient";
 
 const MAX_FILE_BYTES = 9 * 1024 * 1024; // shrink() threshold; Cloudinary limit is 10 MB
+const MAX_VIDEO_BYTES = 40 * 1024 * 1024; // larger videos fail to convert on the free Cloudinary plan
+const isVideo = (file) => file.type.startsWith("video/");
 const message = (err) => err.response?.data?.message || err.message;
 
 // photos over Cloudinary's 10 MB limit are resized in the browser before uploading
@@ -273,16 +275,17 @@ const GalleryManager = () => {
   }, []);
 
   const uploadOne = async (file) => {
-    const photo = await shrink(file);
-    const { data } = await axiosClient.post("/gallery/sign");
+    const type = isVideo(file) ? "video" : "image";
+    const media = type === "video" ? file : await shrink(file);
+    const { data } = await axiosClient.post("/gallery/sign", { type });
     const body = new FormData();
-    body.append("file", photo);
+    body.append("file", media);
     Object.entries(data.fields).forEach(([key, value]) =>
       body.append(key, value)
     );
 
     const res = await fetch(
-      `https://api.cloudinary.com/v1_1/${data.cloudName}/image/upload`,
+      `https://api.cloudinary.com/v1_1/${data.cloudName}/${type}/upload`,
       { method: "POST", body }
     );
     const image = await res.json();
@@ -293,6 +296,7 @@ const GalleryManager = () => {
       version: image.version,
       signature: image.signature,
       caption,
+      type,
     });
     setPhotos((list) => [saved.data.photo, ...list]);
   };
@@ -304,9 +308,14 @@ const GalleryManager = () => {
     if (files.length === 0) return;
 
     // Reject non-images up front; oversized images are handled by shrink()
-    const notImage = files.find((f) => !f.type.startsWith("image/"));
-    if (notImage) {
-      showNote(`${notImage.name} is not an image file.`, true);
+    const wrong = files.find((f) => !f.type.startsWith("image/") && !isVideo(f));
+    if (wrong) {
+      showNote(`${wrong.name} is not a photo or video.`, true);
+      return;
+    }
+    const big = files.find((f) => isVideo(f) && f.size > MAX_VIDEO_BYTES);
+    if (big) {
+      showNote(`${big.name} is larger than 40 MB. Trim or compress it, then try again.`, true);
       return;
     }
 
@@ -314,7 +323,7 @@ const GalleryManager = () => {
     showNote("");
     try {
       for (const [i, file] of files.entries()) {
-        showNote(`Uploading ${i + 1} of ${files.length}…`);
+        showNote(`Uploading ${i + 1} of ${files.length}…${isVideo(file) ? " Videos can take a few minutes." : ""}`);
         await uploadOne(file);
       }
       showNote("Upload complete.");
@@ -328,12 +337,12 @@ const GalleryManager = () => {
   };
 
   const remove = async (id) => {
-    if (!window.confirm("Delete this photo?")) return;
+    if (!window.confirm("Delete this item?")) return;
     setDeletingId(id);
     try {
       await axiosClient.delete(`/gallery/${id}`);
       setPhotos((list) => list.filter((p) => p._id !== id));
-      showNote("Photo deleted.");
+      showNote("Deleted.");
     } catch (err) {
       showNote(message(err), true);
     } finally {
@@ -350,11 +359,11 @@ const GalleryManager = () => {
             Manage
           </p>
           <h2 className="mt-1 font-head font-extrabold uppercase text-3xl text-[#71140B]">
-            Gallery photos
+            Gallery photos and videos
           </h2>
         </div>
         <span className="rounded-full bg-gray-100 px-4 py-1.5 text-sm text-gray-600">
-          {photos.length} {photos.length === 1 ? "photo" : "photos"}
+          {photos.length} {photos.length === 1 ? "item" : "items"}
         </span>
       </div>
 
@@ -369,12 +378,12 @@ const GalleryManager = () => {
 
         <div>
           <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Choose images
+            Choose photos or videos (videos up to 40 MB)
           </label>
           <input
             type="file"
             name="photos"
-            accept="image/*"
+            accept="image/*,video/mp4,video/quicktime,video/webm"
             multiple
             required
             disabled={busy}
@@ -391,7 +400,7 @@ const GalleryManager = () => {
             onChange={(e) => setCaption(e.target.value)}
             maxLength={120}
             disabled={busy}
-            placeholder="Used for all selected photos"
+            placeholder="Used for all selected files"
             className="w-full border border-gray-300 rounded-xl px-4 py-2.5 outline-none focus:border-club-red focus:ring-2 focus:ring-club-red/20 transition disabled:opacity-60 bg-white"
           />
         </div>
@@ -432,7 +441,7 @@ const GalleryManager = () => {
       ) : photos.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-10 text-center">
           <p className="text-5xl mb-3">🖼️</p>
-          <p className="text-gray-600 font-medium">No photos yet.</p>
+          <p className="text-gray-600 font-medium">Nothing uploaded yet.</p>
           <p className="text-sm text-gray-500">Upload your first one above.</p>
         </div>
       ) : (
@@ -452,13 +461,17 @@ const GalleryManager = () => {
                 className="group relative bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-200 overflow-hidden transition-shadow"
               >
                 <div className="relative overflow-hidden">
-                  <img
-                    src={p.url}
-                    alt={p.caption || "Gallery photo"}
-                    loading="lazy"
-                    className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  {p.type === "video" ? (
+                    <video src={p.url} poster={p.poster} controls playsInline preload="none" className="w-full aspect-video bg-black" />
+                  ) : (
+                    <img
+                      src={p.url}
+                      alt={p.caption || "Gallery photo"}
+                      loading="lazy"
+                      className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
 
                 <figcaption className="p-3 flex items-center justify-between gap-2 text-sm">

@@ -155,6 +155,31 @@ const InstaFeed = ({ limit = 6 }) => {
         >
           {posts.slice(0, limit).map((post) => {
             const caption = post.caption?.slice(0, 100) || "Instagram post";
+            // videos and reels play here; the link below opens them on Instagram
+            if (post.video) {
+              return (
+                <motion.div key={post.id} variants={tile} className="overflow-hidden rounded-2xl bg-black shadow-sm">
+                  <video
+                    src={post.video}
+                    poster={post.image}
+                    controls
+                    playsInline
+                    preload="none"
+                    aria-label={caption}
+                    className="w-full aspect-square object-contain"
+                  />
+                  <a
+                    href={post.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block py-2 text-xs font-semibold uppercase tracking-wider text-white/90 hover:underline"
+                  >
+                    View on Instagram →
+                  </a>
+                </motion.div>
+              );
+            }
+
             return (
               <motion.a
                 key={post.id}
@@ -176,6 +201,12 @@ const InstaFeed = ({ limit = 6 }) => {
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-110"
                   />
+
+                  {post.isVideo && (
+                    <span className="absolute top-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white">
+                      ▶ Watch on Instagram
+                    </span>
+                  )}
 
                   {/* scrim */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

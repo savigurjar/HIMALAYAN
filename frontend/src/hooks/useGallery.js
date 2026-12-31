@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import axiosClient from "../utils/axiosClient";
 import { gallery } from "../data/club";
 
-// photos uploaded from the Admin Panel, plus any images listed in club.js
-const useGallery = () => {
+// photos (or videos) uploaded from the Admin Panel; photos also include images listed in club.js
+const useGallery = (type = "image") => {
   const [uploaded, setUploaded] = useState([]);
 
   useEffect(() => {
@@ -12,8 +12,11 @@ const useGallery = () => {
       .catch((err) => console.error("Gallery failed:", err));
   }, []);
 
+  const items = uploaded.filter((p) => (p.type || "image") === type);
+  if (type === "video") return items;
+
   return [
-    ...uploaded.map((p) => ({ image: p.url, caption: p.caption })),
+    ...items.map((p) => ({ image: p.url, caption: p.caption })),
     ...gallery.filter((g) => g.image),
   ];
 };

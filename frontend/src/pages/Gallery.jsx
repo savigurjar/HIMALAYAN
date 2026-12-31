@@ -7,7 +7,8 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 const Gallery = () => {
   const photos = useGallery();
   const [activeIndex, setActiveIndex] = useState(null);
-  const videos = club.videos || [];
+  const videos = club.videos || [];        // YouTube IDs from club.js
+  const clips = useGallery("video");       // uploaded from the Admin Panel
 
   // keyboard controls + scroll lock when lightbox open
   useEffect(() => {
@@ -84,10 +85,25 @@ const Gallery = () => {
             Videos
           </h2>
 
-          {videos.length === 0 ? (
+          {videos.length === 0 && clips.length === 0 ? (
             <p className="text-gray-500">Videos coming soon.</p>
           ) : (
             <div className="grid md:grid-cols-3 gap-6">
+              {clips.map((v) => (
+                <figure key={v._id}>
+                  <video
+                    src={v.url}
+                    poster={v.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    className="w-full aspect-video rounded-xl bg-black"
+                  />
+                  {v.caption && (
+                    <figcaption className="mt-2 text-gray-600 text-sm">{v.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
               {videos.map((id, i) => (
                 <iframe
                   key={id}

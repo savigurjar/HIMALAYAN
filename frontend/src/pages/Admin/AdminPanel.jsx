@@ -61,7 +61,7 @@ const Overview = () => {
       ["Members", data.users, "from-club-red to-[#8f180f]"],
       ["Admins", data.admins, "from-[#71140B] to-[#B92013]"],
       ["Applications", data.applications, "from-[#20A24A] to-[#0f6b2e]"],
-      ["Gallery photos", data.photos, "from-gray-700 to-gray-900"],
+      ["Gallery items", data.photos, "from-gray-700 to-gray-900"],
     ]
     : [];
 
