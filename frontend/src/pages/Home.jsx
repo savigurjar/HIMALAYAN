@@ -453,6 +453,15 @@ const ResultSlider = () => {
 const Home = () => {
   const photos = useGallery();
 
+  // Home banner: show the next photo every 5 seconds
+  const slides = club.bannerSlides?.length ? club.bannerSlides : [club.bannerImage];
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const timer = setInterval(() => setSlide((i) => (i + 1) % slides.length), 5000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
   return (
     <div className="bg-white text-gray-900 overflow-x-hidden">
       <style>{`
@@ -608,11 +617,16 @@ const Home = () => {
       {/* HERO */}
       {club.bannerImage && (
         <div className="relative w-full min-h-screen overflow-hidden">
-          <img
-            src={club.bannerImage}
-            alt={`${club.name} banner`}
-            className="absolute inset-0 w-full h-full object-cover animate-slow-zoom"
-          />
+          {slides.map((src, i) => (
+            <img
+              key={src}
+              src={src}
+              alt={i === slide ? `${club.name} banner` : ""}
+              className={`absolute inset-0 w-full h-full object-cover animate-slow-zoom transition-opacity duration-1000 ${
+                i === slide ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
 
           {/* floating blur orbs */}

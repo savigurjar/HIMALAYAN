@@ -12,6 +12,7 @@ export const club = {
   logo: "/logo.png", // e.g. "/logo.png" (file in frontend/public)
   bannerImage: "/banner.jpg",
   bannerImage2: "/banner2.jpeg",
+  bannerSlides: ["/banner.jpg", "/banner-team.webp"], // home banner, changes every 5 seconds
   mainTeamPhoto: "/team.jpeg",
   teamPhoto: "/team.png",
   whatsapp: "918091401530", // number with country code, digits only
