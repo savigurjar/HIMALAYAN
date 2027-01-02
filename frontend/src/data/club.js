@@ -21,7 +21,7 @@ export const club = {
     { name: "RSNR", logo: "/partners/rsnr.png" },
     { name: "vivo", logo: "/partners/vivo.png" },
     { name: "Sairag Gymkhana", logo: "/partners/sairag.png" },
-    { name: "Ambition", logo: "" },
+    { name: "Ambition", logo: "/partners/ambition.png" },
   ],
   youtube: "https://youtube.com/@himalayanfckinnaur?si=6Od90qGMm_I85JHD",
 twitter: "https://x.com/hfckinnaur",
