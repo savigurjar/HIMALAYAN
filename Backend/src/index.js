@@ -46,6 +46,7 @@ app.use("/applications", require("./routes/applicationRoute"));
 app.use("/instagram", require("./routes/instagramRoute"));
 app.use("/gallery", require("./routes/galleryRoute"));
 app.use("/admin", require("./routes/adminRoute"));
+app.use("/matches", require("./routes/matchRoute"));
 
 app.get('/',(req,res)=>{
     res.send({
