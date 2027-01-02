@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { club } from "../data/club";
-import { formatDate, upcoming } from "../data/matches";
+// import { formatDate, upcoming } from "../data/matches";
+import useMatches, { formatDate } from "../data/matches";
+
 
 const Crest = ({ src, name }) =>
   src ? <img src={src} alt="" className="h-14 w-14 md:h-16 md:w-16 object-contain shrink-0" />
@@ -20,9 +22,7 @@ export const MatchRow = ({ match }) => (
       <Crest src={match.opponentLogo} name={match.opponent} />
       <span className="text-left">{match.opponent}</span>
     </div>
-    {/* <span className={`justify-self-center rounded-full px-6 py-2 text-sm font-bold uppercase ${match.score ? "bg-club-red text-white" : "bg-club-red/20 text-club-red"}`}>
-      {match.score ? "Full time" : "Coming soon"}
-    </span> */}
+    
 
         <div className="flex flex-col items-center gap-2">
       <span className={`rounded-full px-6 py-2 text-sm font-bold uppercase ${match.score ? "bg-club-red text-white" : "bg-club-red/20 text-club-red"}`}>
@@ -60,6 +60,7 @@ export const FilteredMatches = ({ list, empty }) => {
 
 // downloads upcoming matches that have a date as a calendar file
 export const CalendarButton = () => {
+  const { upcoming } = useMatches();
   const dated = upcoming.filter((m) => m.date);
   const download = () => {
     const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");

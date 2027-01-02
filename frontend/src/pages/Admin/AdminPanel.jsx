@@ -3,6 +3,7 @@ import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import axiosClient from "../../utils/axiosClient";
 import GalleryManager from "./GalleryManager";
+import MatchManager from "./MatchManager";
 
 /* ---------- helpers ---------- */
 const message = (err) => err.response?.data?.message || err.message;
@@ -391,6 +392,7 @@ const tabs = [
   ["users", "Members", Users],
   ["applications", "Applications", Applications],
   ["gallery", "Gallery", GalleryManager],
+    ["matches", "Matches", MatchManager],
   ["add", "Add account", AddAccount],
 ];
 

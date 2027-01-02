@@ -1,7 +1,11 @@
 import { FilteredMatches } from "../components/Matches";
-import { played } from "../data/matches";
+// import { played } from "../data/matches";
+import useMatches from "../data/matches";
 
-const Results = () => (
+const Results = () => {
+  const { played, loading } = useMatches();
+
+  return (
   <main className="bg-white text-gray-900 min-h-screen">
     <section className="relative overflow-hidden bg-gradient-to-br from-club-red via-[#8f180f] to-[#6e130b] text-white">
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#20A24A_0,transparent_45%),radial-gradient(circle_at_80%_0%,#ffffff_0,transparent_40%)]" />
@@ -18,5 +22,6 @@ const Results = () => (
     </div>
   </main>
 );
+}
 
 export default Results;
