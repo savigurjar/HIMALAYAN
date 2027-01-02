@@ -3,7 +3,7 @@ const Match = require("../models/match");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
 const router = express.Router();
-const FIELDS = ["competition", "opponent", "date", "venue", "score", "aiffLink"];
+const FIELDS = ["competition", "opponent", "date", "venue", "score", "aiffLink", "opponentLogo"];
 const pick = (body = {}) => Object.fromEntries(FIELDS.filter((k) => body[k] !== undefined).map((k) => [k, body[k]]));
 
 // everyone can see matches
