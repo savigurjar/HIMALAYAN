@@ -15,6 +15,7 @@ export const club = {
   bannerSlides: ["/banner.jpg", "/banner-team.webp"], // home banner, changes every 5 seconds
   mainTeamPhoto: "/team.jpeg",
   teamPhoto: "/team.png",
+    stadiumPhoto: "/stadium.jpg",
   whatsapp: "918091401530", // number with country code, digits only
   partners: [
     { name: "RSNR", logo: "/partners/rsnr.png" },
